@@ -1942,3 +1942,5 @@ img {
   .faq-layout { grid-template-columns: 1fr; }
   .faq-layout > div:first-child { position: static; }
 }
+
+.brand-logo { flex: none; display: block; }
