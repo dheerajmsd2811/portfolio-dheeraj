@@ -23,11 +23,31 @@ ROUTE_ALIASES = {
     "/contact-me/": "/contact/index.html",
 }
 
+TEMPLATED_SUFFIXES = {".html", ".xml", ".txt"}
+REDIRECTS = {
+    "/contact-me": "/contact/",
+    "/contact-me/": "/contact/",
+}
+
 mimetypes.add_type("application/javascript", ".js")
 mimetypes.add_type("application/json", ".json")
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("image/svg+xml", ".svg")
 mimetypes.add_type("application/xml", ".xml")
+
+
+def get_site_url(headers: object) -> str:
+    """Public base URL used for canonical links, sitemap and structured data.
+
+    Set the SITE_URL environment variable (e.g. https://www.example.com) in production.
+    Otherwise it is derived from the request's Host / X-Forwarded-* headers.
+    """
+    configured = os.environ.get("SITE_URL", "").strip().rstrip("/")
+    if configured:
+        return configured
+    host = headers.get("X-Forwarded-Host") or headers.get("Host") or "localhost:8000"  # type: ignore[attr-defined]
+    proto = (headers.get("X-Forwarded-Proto") or "http").split(",")[0].strip()  # type: ignore[attr-defined]
+    return f"{proto}://{host}"
 
 
 def validate_contact_payload(payload: object) -> tuple[dict[str, str] | None, str | None]:
@@ -142,16 +162,37 @@ class PortfolioRequestHandler(BaseHTTPRequestHandler):
             content_type = f"{content_type}; charset=utf-8"
 
         data = file_path.read_bytes()
+        if file_path.suffix.lower() in TEMPLATED_SUFFIXES:
+            data = data.replace(b"{{SITE_URL}}", get_site_url(self.headers).encode("utf-8"))
+        cache_control = "public, max-age=86400" if "/assets/" in file_path.as_posix() else "no-cache"
         self.send_response(status)
         self._send_security_headers()
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
-        self.send_header("Cache-Control", "no-cache")
+        self.send_header("Cache-Control", cache_control)
         self.end_headers()
         if self.command != "HEAD":
             self.wfile.write(data)
 
+    def _redirect(self, location: str) -> None:
+        self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+        self._send_security_headers()
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     def _serve_static(self, request_path: str) -> None:
+        parsed = urlparse(request_path)
+        clean = unquote(parsed.path)
+        target = REDIRECTS.get(clean)
+        if target is None and clean not in ("", "/") and not clean.endswith("/"):
+            folder = (self.public_dir / clean.lstrip("/")).resolve()
+            if folder.is_relative_to(self.public_dir) and folder.is_dir() and (folder / "index.html").is_file():
+                target = clean + "/"
+        if target:
+            self._redirect(target + (f"?{parsed.query}" if parsed.query else ""))
+            return
+
         file_path = resolve_static_path(request_path, self.public_dir)
         if file_path is None:
             not_found_page = (self.public_dir / "404.html").resolve()

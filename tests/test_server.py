@@ -126,5 +126,78 @@ class PortfolioServerTests(unittest.TestCase):
         self.assertEqual(saved["service"], "WordPress Development")
 
 
+    def test_seo_tags_sitemap_robots_and_redirects(self) -> None:
+        import re
+
+        pages = {"/": "/", "/about/": "/about/", "/services/": "/services/", "/portfolio/": "/portfolio/", "/contact/": "/contact/"}
+        base = f"http://127.0.0.1:{self.port}"
+        for route in pages:
+            with urllib.request.urlopen(self._url(route)) as resp:
+                html = resp.read().decode("utf-8")
+            self.assertNotIn("{{SITE_URL}}", html)
+            self.assertIn(f'<link rel="canonical" href="{base}{route}" />', html)
+            self.assertIn('property="og:image" content="' + base + '/assets/og-image.png"', html)
+            self.assertIn('name="twitter:card"', html)
+            title = re.search(r"<title>(.*?)</title>", html).group(1)
+            desc = re.search(r'name="description" content="(.*?)"', html).group(1)
+            self.assertLessEqual(len(title), 70)
+            self.assertLessEqual(len(desc), 165)
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            self.assertTrue(blocks)
+            for block in blocks:
+                json.loads(block)
+
+        with urllib.request.urlopen(self._url("/sitemap.xml")) as resp:
+            sitemap = resp.read().decode("utf-8")
+        self.assertIn(f"<loc>{base}/portfolio/</loc>", sitemap)
+        self.assertNotIn("localhost:8080", sitemap)
+
+        with urllib.request.urlopen(self._url("/robots.txt")) as resp:
+            robots = resp.read().decode("utf-8")
+        self.assertIn(f"Sitemap: {base}/sitemap.xml", robots)
+        self.assertIn("Disallow: /api/", robots)
+
+        with urllib.request.urlopen(self._url("/assets/og-image.png")) as resp:
+            self.assertEqual(resp.headers.get("Content-Type"), "image/png")
+
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, *args, **kwargs):  # type: ignore[no-untyped-def]
+                return None
+
+        opener = urllib.request.build_opener(NoRedirect)
+        for src, dest in (("/about", "/about/"), ("/contact-me/", "/contact/")):
+            with self.assertRaises(urllib.error.HTTPError) as ctx:
+                opener.open(self._url(src))
+            self.assertEqual(ctx.exception.code, 301)
+            self.assertEqual(ctx.exception.headers.get("Location"), dest)
+
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(self._url("/does-not-exist"))
+        self.assertEqual(ctx.exception.code, 404)
+        self.assertIn("noindex", ctx.exception.read().decode("utf-8"))
+
+
+    def test_service_landing_pages_are_indexable_and_in_sitemap(self) -> None:
+        import re
+
+        base = f"http://127.0.0.1:{self.port}"
+        with urllib.request.urlopen(self._url("/sitemap.xml")) as resp:
+            sitemap = resp.read().decode("utf-8")
+        with urllib.request.urlopen(self._url("/api/portfolio")) as resp:
+            services = json.loads(resp.read())["services"]
+        for service in services:
+            route = f"/services/{service['id']}/"
+            self.assertIn(f"<loc>{base}{route}</loc>", sitemap)
+            with urllib.request.urlopen(self._url(route)) as resp:
+                self.assertEqual(resp.status, 200)
+                html = resp.read().decode("utf-8")
+            self.assertNotIn("{{SITE_URL}}", html)
+            self.assertIn(f'<link rel="canonical" href="{base}{route}" />', html)
+            self.assertEqual(len(re.findall(r"<h1[ >]", html)), 1)
+            self.assertLessEqual(len(re.search(r"<title>(.*?)</title>", html).group(1)), 70)
+            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                json.loads(block)
+
+
 if __name__ == "__main__":
     unittest.main()
