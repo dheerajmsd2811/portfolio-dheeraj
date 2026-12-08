@@ -410,6 +410,13 @@
       cta.href = `/contact/?service=${encodeURIComponent(service.title)}`;
       panel.appendChild(cta);
 
+      if (service.id) {
+        const more = el("a", "action-link", `Read more about ${service.title} →`);
+        more.href = `/services/${service.id}/`;
+        more.style.marginLeft = "1.25rem";
+        panel.appendChild(more);
+      }
+
       btn.addEventListener("click", () => {
         const open = btn.getAttribute("aria-expanded") === "true";
         btn.setAttribute("aria-expanded", String(!open));

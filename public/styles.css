@@ -1523,3 +1523,95 @@ img {
   .beacon-dot { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
+
+/* Service landing pages (SEO) */
+.seo-detail {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.seo-list {
+  list-style: none;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  display: grid;
+}
+
+.seo-list li {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.seo-list li::before {
+  content: "→ ";
+  color: var(--accent);
+}
+
+.seo-projects li {
+  color: var(--ink-muted);
+}
+
+.seo-projects a {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.seo-steps {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.seo-step {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-strong);
+}
+
+.seo-step .mono {
+  color: var(--accent);
+  font-size: 0.82rem;
+}
+
+.seo-step h3,
+.seo-faq h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.seo-step p,
+.seo-faq p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.seo-faqs {
+  display: grid;
+  margin-top: 1.25rem;
+  max-width: 78ch;
+}
+
+.seo-faq {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-eyebrow-row a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .seo-detail {
+    grid-template-columns: 1fr;
+  }
+}
+

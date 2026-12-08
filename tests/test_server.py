@@ -177,5 +177,27 @@ class PortfolioServerTests(unittest.TestCase):
         self.assertIn("noindex", ctx.exception.read().decode("utf-8"))
 
 
+    def test_service_landing_pages_are_indexable_and_in_sitemap(self) -> None:
+        import re
+
+        base = f"http://127.0.0.1:{self.port}"
+        with urllib.request.urlopen(self._url("/sitemap.xml")) as resp:
+            sitemap = resp.read().decode("utf-8")
+        with urllib.request.urlopen(self._url("/api/portfolio")) as resp:
+            services = json.loads(resp.read())["services"]
+        for service in services:
+            route = f"/services/{service['id']}/"
+            self.assertIn(f"<loc>{base}{route}</loc>", sitemap)
+            with urllib.request.urlopen(self._url(route)) as resp:
+                self.assertEqual(resp.status, 200)
+                html = resp.read().decode("utf-8")
+            self.assertNotIn("{{SITE_URL}}", html)
+            self.assertIn(f'<link rel="canonical" href="{base}{route}" />', html)
+            self.assertEqual(len(re.findall(r"<h1[ >]", html)), 1)
+            self.assertLessEqual(len(re.search(r"<title>(.*?)</title>", html).group(1)), 70)
+            for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+                json.loads(block)
+
+
 if __name__ == "__main__":
     unittest.main()
