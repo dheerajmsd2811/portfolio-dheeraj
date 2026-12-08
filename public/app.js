@@ -5,8 +5,7 @@
     data: null,
     activeCategory: "All",
     searchQuery: "",
-    archiveView: "grid",
-    activeQuote: 0
+    archiveView: "grid"
   };
 
   function el(tag, className, text) {
@@ -394,7 +393,6 @@
     clear(wrap);
     const list = services || [];
     if (!list.length) return;
-    wrap.classList.add("reveal");
 
     const tablist = el("div", "svc-tabs");
     tablist.setAttribute("role", "tablist");
@@ -471,7 +469,7 @@
     };
 
     tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => select(i, false));
+      tab.addEventListener("click", () => go(i, false));
       tab.addEventListener("keydown", (e) => {
         const last = tabs.length - 1;
         let next = null;
@@ -481,7 +479,7 @@
         else if (e.key === "End") next = last;
         if (next === null) return;
         e.preventDefault();
-        select(next, true);
+        go(next, true);
       });
     });
 
@@ -489,8 +487,57 @@
     wrap.appendChild(stage);
     select(0, false);
 
-    window.addEventListener("resize", moveIndicator);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
+    // Scroll-driven mode: the explorer stays pinned while scrolling steps through the services.
+    const track = wrap.closest(".svc-scroll");
+    const pin = track && track.querySelector(".svc-pin");
+    const header = document.querySelector(".site-header");
+    let pinned = false;
+    let current = 0;
+    let stickyTop = 0;
+    let range = 0;
+
+    function go(index, focus) {
+      current = index;
+      select(index, focus);
+      if (!pinned) return;
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: trackTop - stickyTop + (index / (list.length - 1)) * range, behavior: "instant" });
+    }
+
+    const onScroll = () => {
+      if (!pinned) return;
+      const progress = Math.min(1, Math.max(0, (stickyTop - track.getBoundingClientRect().top) / range));
+      const index = Math.round(progress * (list.length - 1));
+      if (index !== current) {
+        current = index;
+        select(index, false);
+      }
+    };
+
+    const layout = () => {
+      if (track && pin && list.length > 1) {
+        track.classList.add("is-pinned");
+        const headerH = header ? header.offsetHeight : 0;
+        const spare = window.innerHeight - headerH - pin.offsetHeight;
+        pinned = spare >= 8; // very short screens fall back to click-only
+        track.classList.toggle("is-pinned", pinned);
+        if (pinned) {
+          stickyTop = headerH + Math.min(spare / 2, 48);
+          range = (list.length - 1) * Math.max(240, window.innerHeight * 0.45);
+          pin.style.top = `${stickyTop}px`;
+          track.style.height = `${pin.offsetHeight + range}px`;
+        } else {
+          track.style.height = "";
+        }
+      }
+      moveIndicator();
+      onScroll();
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", layout);
+    layout();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   }
 
   function setupNavDropdown() {
@@ -517,59 +564,6 @@
     item.addEventListener("focusout", (e) => {
       if (!item.contains(e.relatedTarget)) set(false);
     });
-  }
-
-  function renderTimeline(experience, containerId) {
-    const ledger = document.getElementById(containerId);
-    if (!ledger) return;
-    clear(ledger);
-
-    (experience || []).forEach((item) => {
-      const row = el("article", "timeline-row reveal");
-      row.appendChild(el("span", "timeline-year", item.period));
-
-      const roleWrap = el("div");
-      roleWrap.appendChild(el("div", "timeline-role", item.role));
-      roleWrap.appendChild(el("span", "timeline-company", item.company));
-      row.appendChild(roleWrap);
-
-      const desc = el("p", "muted-copy", item.details);
-      desc.style.margin = "0";
-      row.appendChild(desc);
-      ledger.appendChild(row);
-    });
-  }
-
-  function renderQuoteStage(testimonials, containerId) {
-    const stage = document.getElementById(containerId);
-    if (!stage || !testimonials?.length) return;
-
-    const render = () => {
-      clear(stage);
-      const item = testimonials[state.activeQuote] || testimonials[0];
-
-      const topMeta = el("div", "mono muted-copy", `${item.index || "01"} / 0${testimonials.length} — ${item.role}`);
-      stage.appendChild(topMeta);
-      stage.appendChild(el("blockquote", "quote-stage-body", `“${item.quote}”`));
-
-      const bar = el("div", "quote-tabs");
-      const pills = el("div", "quote-author-pills");
-      testimonials.forEach((t, idx) => {
-        const pill = el("button", "quote-pill", t.author);
-        pill.type = "button";
-        pill.setAttribute("aria-selected", String(idx === state.activeQuote));
-        pill.addEventListener("click", () => {
-          state.activeQuote = idx;
-          render();
-        });
-        pills.appendChild(pill);
-      });
-      bar.appendChild(pills);
-      bar.appendChild(el("span", "mono muted-copy", item.role));
-      stage.appendChild(bar);
-    };
-
-    render();
   }
 
   function setupContactForm(data, formId) {
@@ -688,8 +682,6 @@
 
     renderDisciplines(data.disciplines, "home-disciplines-grid");
     renderServiceExplorer(data.services, "home-services-explorer");
-    renderTimeline(data.experience, "home-timeline-ledger");
-    renderQuoteStage(data.testimonials, "home-quote-stage");
     setupContactForm(data, "contact-form");
   }
 
@@ -709,9 +701,7 @@
       (profile.about || []).forEach((p) => prose.appendChild(el("p", "", p)));
     }
 
-    renderTimeline(data.experience, "about-timeline-ledger");
     renderDisciplines(data.disciplines, "about-disciplines-grid");
-    renderQuoteStage(data.testimonials, "about-quote-stage");
   }
 
   function injectJsonLd(id, obj) {
@@ -745,7 +735,6 @@
     });
     renderDisciplines(data.disciplines, "services-disciplines-grid");
     renderServiceExplorer(data.services, "services-explorer");
-    renderQuoteStage(data.testimonials, "services-quote-stage");
   }
 
   function renderPortfolioPage(data) {

@@ -35,13 +35,13 @@ class PortfolioServerTests(unittest.TestCase):
 
     def test_serves_all_pages_and_seo_assets(self) -> None:
         expected_routes = {
-            "/": "Digital Experiences Built for",
-            "/about/": "Bridging Visual",
-            "/about": "Bridging Visual",
-            "/services/": "Tailored Digital Solutions",
+            "/": "Shopify Developer in",
+            "/about/": "About Dheeraj Kumar, Web Developer",
+            "/about": "About Dheeraj Kumar, Web Developer",
+            "/services/": "UI/UX Services in",
             "/portfolio/": "Selected Work Archive",
-            "/contact/": "Have an interesting idea?",
-            "/contact-me/": "Have an interesting idea?",
+            "/contact/": "Hire a Web Developer",
+            "/contact-me/": "Hire a Web Developer",
         }
         for route, marker in expected_routes.items():
             with urllib.request.urlopen(self._url(route)) as resp:

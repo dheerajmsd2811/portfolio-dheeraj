@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import mimetypes
 import os
@@ -165,9 +166,18 @@ class PortfolioRequestHandler(BaseHTTPRequestHandler):
         if file_path.suffix.lower() in TEMPLATED_SUFFIXES:
             data = data.replace(b"{{SITE_URL}}", get_site_url(self.headers).encode("utf-8"))
         cache_control = "public, max-age=86400" if "/assets/" in file_path.as_posix() else "no-cache"
+        compress = (
+            file_path.suffix.lower() in {".html", ".css", ".js", ".json", ".xml", ".txt", ".svg"}
+            and "gzip" in (self.headers.get("Accept-Encoding") or "")
+        )
+        if compress:
+            data = gzip.compress(data)
         self.send_response(status)
         self._send_security_headers()
         self.send_header("Content-Type", content_type)
+        self.send_header("Vary", "Accept-Encoding")
+        if compress:
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", cache_control)
         self.end_headers()

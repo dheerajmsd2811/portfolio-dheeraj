@@ -30,9 +30,9 @@ PROCESS_DEFAULT = [
 
 SERVICES = {
     "web-development": {
-        "title": "Web Development Services in Bengaluru | Dheeraj Kumar",
+        "title": "Web Development Services in Bangalore | Dheeraj Kumar",
         "name": "Web Development",
-        "h1": "Custom Web Development in Bengaluru",
+        "h1": "Custom Web Development in Bangalore",
         "desc": "Custom website and web app development in Bengaluru: fast, responsive, SEO-ready builds for businesses in India, Australia and the UAE.",
         "lead": "Custom websites for businesses that need more than a template: corporate sites, landing pages, service platforms and content-driven websites that load fast and work on every device.",
         "body": [
@@ -50,9 +50,9 @@ SERVICES = {
         "related": ["shopify-development", "responsive-design", "website-management"],
     },
     "shopify-development": {
-        "title": "Shopify Developer in Bengaluru | Store & Theme Development",
+        "title": "Shopify Developer in Bangalore | Store & Theme Development",
         "name": "Shopify Development",
-        "h1": "Shopify Developer in Bengaluru",
+        "h1": "Shopify Developer in Bangalore",
         "desc": "Shopify developer in Bengaluru building custom stores and themes with multi-language and multi-currency support, from design to launch.",
         "lead": "End-to-end Shopify stores and custom themes, from design to launch, built to showcase your products and turn visitors into customers.",
         "body": [
@@ -76,9 +76,9 @@ SERVICES = {
         "projects": ["oud-alfaisal", "house-of-favola"],
     },
     "ui-ux-design": {
-        "title": "UI/UX Design Services in Bengaluru | Dheeraj Kumar",
+        "title": "UI/UX Design Services in Bangalore | Dheeraj Kumar",
         "name": "UI/UX Design",
-        "h1": "UI/UX Design for Websites in Bengaluru",
+        "h1": "UI/UX Design for Websites in Bangalore",
         "desc": "User-centred UI/UX design in Bengaluru: user flows, wireframes and Adobe XD prototypes that guide visitors to take action on your website.",
         "lead": "User-centred wireframes, interface systems and visual prototypes designed to guide visitors towards the action you want them to take.",
         "body": [
@@ -100,7 +100,7 @@ SERVICES = {
         "related": ["web-development", "responsive-design", "shopify-development"],
     },
     "responsive-design": {
-        "title": "Responsive Web Design Services | Dheeraj Kumar, Bengaluru",
+        "title": "Responsive Web Design Services | Dheeraj Kumar, Bangalore",
         "name": "Responsive Design",
         "h1": "Responsive, Mobile-First Web Design",
         "desc": "Mobile-first responsive web design from Bengaluru: fluid layouts tested across desktops, tablets and smartphones for smooth usability.",
@@ -119,7 +119,7 @@ SERVICES = {
         "related": ["web-development", "ui-ux-design", "website-management"],
     },
     "cms-development": {
-        "title": "WordPress & CMS Development in Bengaluru | Dheeraj Kumar",
+        "title": "WordPress & CMS Development in Bangalore | Dheeraj Kumar",
         "name": "CMS Development",
         "h1": "WordPress & CMS Website Development",
         "desc": "WordPress and CMS website development in Bengaluru with easy content management, speed optimisation and SEO-ready setup.",
@@ -314,9 +314,11 @@ def build_page(slug: str, svc: dict) -> str:
     </section>
 
     <section class="section section-bordered">
-      <div class="wrap">
-        <p class="mono muted-copy">FAQ</p>
-        <h2 class="section-title">Common Questions</h2>
+      <div class="wrap faq-layout">
+        <div>
+          <p class="mono muted-copy">FAQ</p>
+          <h2 class="section-title">Common Questions</h2>
+        </div>
         <div class="seo-faqs">
 {faqs}
         </div>
