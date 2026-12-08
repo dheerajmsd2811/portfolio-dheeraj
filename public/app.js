@@ -324,7 +324,7 @@
     const plate = el("div", "studio-plate");
     const head = el("div", "studio-plate-head");
     head.appendChild(el("span", "", "STUDIO INDEX · BLR"));
-    head.appendChild(el("span", "", profile.yearsExperience || "3+ Years"));
+    head.appendChild(el("span", "", profile.yearsExperience || "5+ Years"));
     plate.appendChild(head);
 
     const mark = el("div", "studio-plate-mark");
@@ -336,7 +336,7 @@
     plate.appendChild(mark);
 
     const tags = el("div", "studio-plate-tags");
-    ["WordPress", "Elementor", "HTML / CSS", "JavaScript", "UI/UX"].forEach((t) =>
+    ["Shopify", "WordPress", "HTML / CSS", "JavaScript", "UI/UX"].forEach((t) =>
       tags.appendChild(el("span", "studio-plate-tag", t))
     );
     plate.appendChild(tags);
@@ -747,7 +747,7 @@
       const fb = el("div", "map-fallback");
       fb.appendChild(el("span", "mono muted-copy", `Location · ${data.profile.coordinates || "Bengaluru"}`));
       const info = el("div");
-      const city = el("strong", "", "Bilekahalli, Bengaluru, India");
+      const city = el("strong", "", "Bengaluru, India");
       city.style.display = "block";
       city.style.fontSize = "1.08rem";
       city.style.marginBottom = "0.7rem";
@@ -759,7 +759,7 @@
       actions.style.gap = "1rem";
 
       const mapLink = el("a", "action-link", "Open in Google Maps ↗");
-      mapLink.href = "https://maps.google.com/?q=kaveramma+gudi,+bilekahalli,+bengaluru";
+      mapLink.href = data.profile.mapUrl || "https://maps.app.goo.gl/f84uevp2HYFhYZpP6";
       mapLink.target = "_blank";
       mapLink.rel = "noopener noreferrer";
       actions.appendChild(mapLink);
