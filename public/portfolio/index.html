@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Selected client work and websites built by Dheeraj Kumar across India and Australia." />
+  <meta property="og:title" content="Selected Work — Dheeraj Kumar" />
+  <meta property="og:type" content="website" />
+  <title>Work — Dheeraj Kumar</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        document.documentElement.setAttribute("data-theme", saved || "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="portfolio">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <a href="/" class="brand-mark"><span class="brand-wordmark">DHEERAJ</span></a>
+        <span class="live-beacon live-beacon-desktop"><span class="beacon-dot" aria-hidden="true"></span><span>Available · Bengaluru</span></span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/portfolio/" aria-current="page">Work</a>
+        <a href="/services/">Expertise</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-controls">
+        <span class="header-scroll-pct" id="header-scroll-pct" aria-hidden="true">00%</span>
+        <button type="button" class="icon-square" id="theme-toggle" aria-label="Toggle color theme">◐</button>
+        <a href="/contact/" class="pill-cta pill-cta-desktop">Let's Talk ↗</a>
+        <button type="button" class="icon-square mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="/"><span>01</span>Home</a>
+      <a href="/about/"><span>02</span>About</a>
+      <a href="/portfolio/" aria-current="page"><span>03</span>Work</a>
+      <a href="/services/"><span>04</span>Expertise</a>
+      <a href="/contact/"><span>05</span>Contact</a>
+    </div>
+    <p class="mono muted-copy">dheerajmsd2404@gmail.com · Bengaluru, India</p>
+  </div>
+
+  <main id="main">
+    <section class="hero-editorial">
+      <div class="wrap">
+        <div class="hero-eyebrow-row mono">
+          <span>02 — Selected Work Archive</span>
+          <span>9 Live Websites · India &amp; Australia</span>
+        </div>
+        <h1 class="hero-headline" style="margin-bottom: 0;">
+          Client Websites Built for <em class="serif-italic">Impact</em> &amp; Longevity.
+        </h1>
+      </div>
+    </section>
+
+    <section class="section archive-surface">
+      <div class="wrap">
+        <div class="portfolio-toolbar">
+          <div class="filter-pills" id="portfolio-filters" role="tablist" aria-label="Filter projects by category"></div>
+          <div class="toolbar-right">
+            <input
+              type="search"
+              id="portfolio-search"
+              class="search-field"
+              placeholder="Search client or stack..."
+              aria-label="Search projects"
+            />
+            <button type="button" class="filter-pill" id="portfolio-view-toggle">Index View</button>
+          </div>
+        </div>
+
+        <p id="portfolio-count" class="mono muted-copy" style="margin-bottom: 1.5rem;"></p>
+        <div class="work-stack" id="portfolio-archive-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-columns">
+        <div>
+          <p class="brand-wordmark" style="margin: 0 0 0.7rem;">DHEERAJ KUMAR</p>
+          <p class="muted-copy" style="margin: 0;">Web Developer &amp; UI/UX Designer based in Bengaluru, India.</p>
+        </div>
+        <div>
+          <p class="footer-col-title">Navigation</p>
+          <div class="footer-col-list">
+            <a href="/">Home</a><a href="/about/">About</a><a href="/portfolio/">Work</a><a href="/services/">Expertise</a><a href="/contact/">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Direct</p>
+          <div class="footer-col-list">
+            <a href="mailto:dheerajmsd2404@gmail.com">dheerajmsd2404@gmail.com</a>
+            <a href="tel:+918074887687">+91 8074 887 687</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Socials</p>
+          <div class="footer-col-list">
+            <a href="https://www.linkedin.com/in/dheerajmsd/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://instagram.com/dheeraj_klaus/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://facebook.com/dheeraj2811/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom-meta">
+        <span id="footer-copy">© Dheeraj Kumar · Bengaluru, India</span>
+        <a href="#top" id="back-to-top" class="action-link">Back to top ↑</a>
+      </div>
+      <p class="footer-display-wordmark" aria-hidden="true">DHEERAJ KUMAR</p>
+    </div>
+  </footer>
+
+  <dialog class="case-dialog" id="case-dialog" aria-labelledby="dialog-title">
+    <div class="case-dialog-inner">
+      <div class="case-dialog-head">
+        <span class="mono muted-copy" id="dialog-meta">Project</span>
+        <button type="button" class="icon-square" id="dialog-close" aria-label="Close case preview">✕</button>
+      </div>
+      <div class="case-dialog-stage" id="dialog-stage"></div>
+      <h3 id="dialog-title" class="project-title">Project Title</h3>
+      <p id="dialog-description" class="muted-copy" style="margin: 0 0 1.2rem;"></p>
+      <div class="stack-list" id="dialog-stack" style="margin-bottom: 1.4rem;"></div>
+      <div id="dialog-links"></div>
+    </div>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

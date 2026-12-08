@@ -1,0 +1,130 @@
+"""Unit and integration tests for the redesigned multi-page portfolio server."""
+
+from __future__ import annotations
+
+import json
+import tempfile
+import threading
+import unittest
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+from server import create_server, resolve_static_path
+
+
+class PortfolioServerTests(unittest.TestCase):
+    """Test multi-page static serving, SEO assets, traversal protection, and dynamic APIs."""
+
+    def setUp(self) -> None:
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.messages_file = Path(self.temp_dir.name) / "messages.jsonl"
+        self.server = create_server(host="127.0.0.1", port=0, messages_file=self.messages_file)
+        self.port = self.server.server_port
+        self.thread = threading.Thread(target=self.server.serve_forever, daemon=True)
+        self.thread.start()
+
+    def tearDown(self) -> None:
+        self.server.shutdown()
+        self.server.server_close()
+        self.thread.join(timeout=2)
+        self.temp_dir.cleanup()
+
+    def _url(self, path: str) -> str:
+        return f"http://127.0.0.1:{self.port}{path}"
+
+    def test_serves_all_pages_and_seo_assets(self) -> None:
+        expected_routes = {
+            "/": "Digital Experiences Built for",
+            "/about/": "Bridging Visual",
+            "/about": "Bridging Visual",
+            "/services/": "Tailored Digital Solutions",
+            "/portfolio/": "Selected Work Archive",
+            "/contact/": "Have an interesting idea?",
+            "/contact-me/": "Have an interesting idea?",
+        }
+        for route, marker in expected_routes.items():
+            with urllib.request.urlopen(self._url(route)) as resp:
+                self.assertEqual(resp.status, 200)
+                html = resp.read().decode("utf-8")
+                self.assertIn(marker, html)
+                self.assertEqual(resp.headers.get("X-Frame-Options"), "DENY")
+
+        for asset, expected_mime in [
+            ("/styles.css", "text/css"),
+            ("/assets/favicon.svg", "image/svg+xml"),
+            ("/robots.txt", "text/plain"),
+            ("/sitemap.xml", "application/xml"),
+        ]:
+            with urllib.request.urlopen(self._url(asset)) as resp:
+                self.assertEqual(resp.status, 200)
+                self.assertIn(expected_mime, resp.headers.get("Content-Type", ""))
+
+    def test_health_portfolio_and_filtered_projects_endpoints(self) -> None:
+        with urllib.request.urlopen(self._url("/api/health")) as resp:
+            self.assertEqual(resp.status, 200)
+            self.assertEqual(json.loads(resp.read()), {"status": "ok"})
+
+        with urllib.request.urlopen(self._url("/api/portfolio")) as resp:
+            self.assertEqual(resp.status, 200)
+            data = json.loads(resp.read())
+            self.assertEqual(len(data["projects"]), 9)
+            self.assertEqual(len(data["services"]), 5)
+            self.assertEqual(len(data["disciplines"]), 3)
+            self.assertEqual(len(data["testimonials"]), 3)
+            self.assertEqual(data["projects"][0]["image"], "")
+
+        with urllib.request.urlopen(self._url("/api/projects?category=WordPress%20Web%20Design&q=dental")) as resp:
+            self.assertEqual(resp.status, 200)
+            filtered = json.loads(resp.read())
+            self.assertEqual(filtered["count"], 1)
+            self.assertEqual(filtered["projects"][0]["title"], "RS Dental Group")
+
+    def test_blocks_path_traversal_and_returns_404_page(self) -> None:
+        self.assertIsNone(resolve_static_path("/../server.py"))
+        self.assertIsNone(resolve_static_path("/%2e%2e/server.py"))
+
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(self._url("/nonexistent-page"))
+        self.assertEqual(ctx.exception.code, 404)
+
+    def test_contact_validation_and_persistence(self) -> None:
+        bad_req = urllib.request.Request(
+            self._url("/api/contact"),
+            data=json.dumps({"name": "Ada", "email": "not-an-email", "message": "Hi"}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.assertRaises(urllib.error.HTTPError) as ctx:
+            urllib.request.urlopen(bad_req)
+        self.assertEqual(ctx.exception.code, 400)
+
+        good_req = urllib.request.Request(
+            self._url("/api/contact"),
+            data=json.dumps(
+                {
+                    "name": "Ada Lovelace",
+                    "email": "ada@example.com",
+                    "phone": "+91 98765 43210",
+                    "service": "WordPress Development",
+                    "message": "Let's collaborate!",
+                }
+            ).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(good_req) as resp:
+            self.assertEqual(resp.status, 201)
+            body = json.loads(resp.read())
+            self.assertTrue(body["ok"])
+
+        lines = self.messages_file.read_text(encoding="utf-8").strip().splitlines()
+        self.assertEqual(len(lines), 1)
+        saved = json.loads(lines[0])
+        self.assertEqual(saved["name"], "Ada Lovelace")
+        self.assertEqual(saved["phone"], "+91 98765 43210")
+        self.assertEqual(saved["service"], "WordPress Development")
+
+
+if __name__ == "__main__":
+    unittest.main()

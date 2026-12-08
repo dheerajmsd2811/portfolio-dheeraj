@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="About Dheeraj Kumar — BSc UX Design & Development graduate and Bangalore-based Web Developer with 3+ years of WordPress and frontend experience." />
+  <meta property="og:title" content="About — Dheeraj Kumar" />
+  <meta property="og:type" content="website" />
+  <title>About — Dheeraj Kumar</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        document.documentElement.setAttribute("data-theme", saved || "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <a href="/" class="brand-mark"><span class="brand-wordmark">DHEERAJ</span></a>
+        <span class="live-beacon live-beacon-desktop"><span class="beacon-dot" aria-hidden="true"></span><span>Available · Bengaluru</span></span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about/" aria-current="page">About</a>
+        <a href="/portfolio/">Work</a>
+        <a href="/services/">Expertise</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-controls">
+        <span class="header-scroll-pct" id="header-scroll-pct" aria-hidden="true">00%</span>
+        <button type="button" class="icon-square" id="theme-toggle" aria-label="Toggle color theme">◐</button>
+        <a href="/contact/" class="pill-cta pill-cta-desktop">Let's Talk ↗</a>
+        <button type="button" class="icon-square mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="/"><span>01</span>Home</a>
+      <a href="/about/" aria-current="page"><span>02</span>About</a>
+      <a href="/portfolio/"><span>03</span>Work</a>
+      <a href="/services/"><span>04</span>Expertise</a>
+      <a href="/contact/"><span>05</span>Contact</a>
+    </div>
+    <p class="mono muted-copy">dheerajmsd2404@gmail.com · Bengaluru, India</p>
+  </div>
+
+  <main id="main">
+    <section class="hero-editorial">
+      <div class="wrap">
+        <div class="hero-eyebrow-row mono">
+          <span>01 — About Dheeraj Kumar</span>
+          <span>BSc UX Design &amp; Development · 3+ Years Experience</span>
+        </div>
+        <h1 class="hero-headline">
+          Bridging Visual <em class="serif-italic">Craft</em> &amp; Reliable Web Engineering.
+        </h1>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="wrap about-editorial">
+        <div class="about-spec-card reveal">
+          <div class="about-spec-media" id="about-portrait-frame"></div>
+          <div class="ledger-rows">
+            <div class="ledger-row"><span>Born</span><strong>28 November 1998 · India</strong></div>
+            <div class="ledger-row"><span>Based In</span><strong>Bengaluru, Karnataka</strong></div>
+            <div class="ledger-row"><span>Education</span><strong>BSc UX Design &amp; Development</strong></div>
+            <div class="ledger-row"><span>Experience</span><strong>3+ Years Shipping Web Projects</strong></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <p class="about-lead">
+            I'm Dheeraj Kumar — a Bangalore-based Web Developer &amp; UI/UX Designer turning complex business ideas into clear, dependable websites.
+          </p>
+          <div class="about-prose" id="about-prose"></div>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="/portfolio/">Explore Selected Work →</a>
+            <a class="btn btn-outline" href="/contact/">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="wrap">
+        <div class="section-header-grid">
+          <div class="reveal">
+            <p class="mono muted-copy">Journey</p>
+            <h2 class="section-title">Experience &amp; Education</h2>
+          </div>
+        </div>
+        <div class="timeline-ledger" id="about-timeline-ledger"></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="wrap">
+        <div class="section-header-grid">
+          <div class="reveal">
+            <p class="mono muted-copy">Capabilities</p>
+            <h2 class="section-title">Verified Disciplines</h2>
+          </div>
+        </div>
+        <div class="disciplines-grid" id="about-disciplines-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-header-grid">
+          <div class="reveal">
+            <p class="mono muted-copy">Endorsements</p>
+            <h2 class="section-title">Words From Teams &amp; Clients</h2>
+          </div>
+          <a class="btn btn-accent" href="/contact/">Start a Project ↗</a>
+        </div>
+        <div class="quote-stage reveal" id="about-quote-stage"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-columns">
+        <div>
+          <p class="brand-wordmark" style="margin: 0 0 0.7rem;">DHEERAJ KUMAR</p>
+          <p class="muted-copy" style="margin: 0;">Web Developer &amp; UI/UX Designer based in Bengaluru, India.</p>
+        </div>
+        <div>
+          <p class="footer-col-title">Navigation</p>
+          <div class="footer-col-list">
+            <a href="/">Home</a><a href="/about/">About</a><a href="/portfolio/">Work</a><a href="/services/">Expertise</a><a href="/contact/">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Direct</p>
+          <div class="footer-col-list">
+            <a href="mailto:dheerajmsd2404@gmail.com">dheerajmsd2404@gmail.com</a>
+            <a href="tel:+918074887687">+91 8074 887 687</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Socials</p>
+          <div class="footer-col-list">
+            <a href="https://www.linkedin.com/in/dheerajmsd/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://instagram.com/dheeraj_klaus/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://facebook.com/dheeraj2811/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom-meta">
+        <span id="footer-copy">© Dheeraj Kumar · Bengaluru, India</span>
+        <a href="#top" id="back-to-top" class="action-link">Back to top ↑</a>
+      </div>
+      <p class="footer-display-wordmark" aria-hidden="true">DHEERAJ KUMAR</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

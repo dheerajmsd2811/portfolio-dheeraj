@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Expertise & services by Dheeraj Kumar: UI/UX Design, Web Development, Responsive Design, WordPress Development, and Website Management." />
+  <meta property="og:title" content="Expertise & Services — Dheeraj Kumar" />
+  <meta property="og:type" content="website" />
+  <title>Expertise — Dheeraj Kumar</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        document.documentElement.setAttribute("data-theme", saved || "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body data-page="services">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <div style="display: flex; align-items: center; gap: 0.85rem;">
+        <a href="/" class="brand-mark"><span class="brand-wordmark">DHEERAJ</span></a>
+        <span class="live-beacon live-beacon-desktop"><span class="beacon-dot" aria-hidden="true"></span><span>Available · Bengaluru</span></span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/about/">About</a>
+        <a href="/portfolio/">Work</a>
+        <a href="/services/" aria-current="page">Expertise</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+      <div class="header-controls">
+        <span class="header-scroll-pct" id="header-scroll-pct" aria-hidden="true">00%</span>
+        <button type="button" class="icon-square" id="theme-toggle" aria-label="Toggle color theme">◐</button>
+        <a href="/contact/" class="pill-cta pill-cta-desktop">Let's Talk ↗</a>
+        <button type="button" class="icon-square mobile-toggle" id="mobile-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <div class="mobile-drawer-links">
+      <a href="/"><span>01</span>Home</a>
+      <a href="/about/"><span>02</span>About</a>
+      <a href="/portfolio/"><span>03</span>Work</a>
+      <a href="/services/" aria-current="page"><span>04</span>Expertise</a>
+      <a href="/contact/"><span>05</span>Contact</a>
+    </div>
+    <p class="mono muted-copy">dheerajmsd2404@gmail.com · Bengaluru, India</p>
+  </div>
+
+  <main id="main">
+    <section class="hero-editorial">
+      <div class="wrap">
+        <div class="hero-eyebrow-row mono">
+          <span>03 — Expertise &amp; Capabilities</span>
+          <span>WordPress · UI/UX · Frontend</span>
+        </div>
+        <h1 class="hero-headline">
+          Tailored Digital Solutions Built for <em class="serif-italic">Clarity</em>.
+        </h1>
+        <p class="hero-intro" style="margin-bottom: 0;">
+          From UX wireframes and custom Elementor architecture to responsive front-end implementation and ongoing website management.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="wrap">
+        <p class="mono muted-copy" style="margin-bottom: 0.85rem;">Core Services — Expand for Deliverables</p>
+        <div class="service-rows" id="services-accordion"></div>
+      </div>
+    </section>
+
+    <section class="section section-bordered">
+      <div class="wrap">
+        <div class="section-header-grid">
+          <div class="reveal">
+            <p class="mono muted-copy">Disciplines</p>
+            <h2 class="section-title">Capabilities &amp; Tooling</h2>
+          </div>
+          <a class="btn btn-outline" href="/portfolio/">See Shipped Projects →</a>
+        </div>
+        <div class="disciplines-grid" id="services-disciplines-grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-header-grid">
+          <div class="reveal">
+            <p class="mono muted-copy">Proof</p>
+            <h2 class="section-title">Client &amp; Peer Stories</h2>
+          </div>
+          <a class="btn btn-accent" href="/contact/">Discuss Your Project ↗</a>
+        </div>
+        <div class="quote-stage reveal" id="services-quote-stage"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-columns">
+        <div>
+          <p class="brand-wordmark" style="margin: 0 0 0.7rem;">DHEERAJ KUMAR</p>
+          <p class="muted-copy" style="margin: 0;">Web Developer &amp; UI/UX Designer based in Bengaluru, India.</p>
+        </div>
+        <div>
+          <p class="footer-col-title">Navigation</p>
+          <div class="footer-col-list">
+            <a href="/">Home</a><a href="/about/">About</a><a href="/portfolio/">Work</a><a href="/services/">Expertise</a><a href="/contact/">Contact</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Direct</p>
+          <div class="footer-col-list">
+            <a href="mailto:dheerajmsd2404@gmail.com">dheerajmsd2404@gmail.com</a>
+            <a href="tel:+918074887687">+91 8074 887 687</a>
+          </div>
+        </div>
+        <div>
+          <p class="footer-col-title">Socials</p>
+          <div class="footer-col-list">
+            <a href="https://www.linkedin.com/in/dheerajmsd/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://instagram.com/dheeraj_klaus/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+            <a href="https://facebook.com/dheeraj2811/" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom-meta">
+        <span id="footer-copy">© Dheeraj Kumar · Bengaluru, India</span>
+        <a href="#top" id="back-to-top" class="action-link">Back to top ↑</a>
+      </div>
+      <p class="footer-display-wordmark" aria-hidden="true">DHEERAJ KUMAR</p>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
