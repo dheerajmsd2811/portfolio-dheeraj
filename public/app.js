@@ -312,8 +312,22 @@
       toggle.setAttribute("aria-label", willOpen ? "Close menu" : "Open menu");
     });
 
-    drawer.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
-    drawer.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+    const lockIfFits = (e) => {
+      if (drawer.scrollHeight <= drawer.clientHeight) e.preventDefault();
+    };
+    drawer.addEventListener("wheel", lockIfFits, { passive: false });
+    drawer.addEventListener("touchmove", lockIfFits, { passive: false });
+
+    const subToggle = drawer.querySelector(".drawer-sub-toggle");
+    const sub = drawer.querySelector(".drawer-sub");
+    if (subToggle && sub) {
+      subToggle.addEventListener("click", () => {
+        const open = subToggle.getAttribute("aria-expanded") === "true";
+        subToggle.setAttribute("aria-expanded", String(!open));
+        subToggle.setAttribute("aria-label", open ? "Show services" : "Hide services");
+        sub.hidden = open;
+      });
+    }
     drawer.querySelectorAll("a").forEach((link) => link.addEventListener("click", close));
     window.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !drawer.hidden) close();
@@ -374,38 +388,89 @@
     });
   }
 
-  function renderServiceAccordion(services, containerId) {
+  function renderServiceExplorer(services, containerId) {
     const wrap = document.getElementById(containerId);
     if (!wrap) return;
     clear(wrap);
+    const list = services || [];
+    if (!list.length) return;
+    wrap.classList.add("reveal");
 
-    (services || []).forEach((service, idx) => {
-      const row = el("article", "service-row reveal");
-      const btn = el("button", "service-trigger");
-      btn.type = "button";
-      btn.setAttribute("aria-expanded", idx === 0 ? "true" : "false");
+    const tablist = el("div", "svc-tabs");
+    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("aria-label", "Services");
+    tablist.setAttribute("aria-orientation", "vertical");
+    const indicator = el("span", "svc-indicator");
+    indicator.setAttribute("aria-hidden", "true");
+    tablist.appendChild(indicator);
 
-      btn.appendChild(el("span", "mono muted-copy", service.index));
-      btn.appendChild(el("span", "service-trigger-title", service.title));
-      btn.appendChild(el("span", "service-circle", "↗"));
+    const stage = el("div", "svc-stage");
+    const tabs = [];
+    const panels = [];
 
-      const panel = el("div", "service-panel");
-      if (idx !== 0) panel.hidden = true;
+    list.forEach((service, idx) => {
+      const key = `${containerId}-${service.id || idx}`;
 
-      const summary = el("p", "muted-copy", service.summary);
-      summary.style.margin = "0";
-      summary.style.maxWidth = "60ch";
-      panel.appendChild(summary);
+      const tab = el("button", "svc-tab");
+      tab.type = "button";
+      tab.id = `${key}-tab`;
+      tab.setAttribute("role", "tab");
+      tab.setAttribute("aria-controls", `${key}-panel`);
+      tab.appendChild(el("span", "svc-tab-index", service.index));
+      tab.appendChild(el("span", "svc-tab-title", service.title));
+      tablist.appendChild(tab);
+      tabs.push(tab);
 
-      const chips = el("div", "stack-list");
-      (service.deliverables || []).forEach((d) => {
-        const chip = el("span", "stack-chip", d);
-        chip.style.borderColor = "var(--border)";
-        chip.style.color = "var(--ink)";
-        chips.appendChild(chip);
+      const panel = el("div", "svc-panel");
+      panel.id = `${key}-panel`;
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", tab.id);
+      panel.tabIndex = 0;
+
+      panel.appendChild(el("h3", "svc-panel-title", service.title));
+      panel.appendChild(el("p", "svc-panel-summary", service.summary));
+
+      panel.appendChild(el("p", "svc-panel-label mono muted-copy", "What's included"));
+      const items = el("ul", "svc-deliverables");
+      (service.deliverables || []).forEach((d) => items.appendChild(el("li", "", d)));
+      panel.appendChild(items);
+
+      if (service.id) {
+        const more = el("a", "btn btn-accent svc-panel-cta", `Read more about ${service.title} →`);
+        more.href = `/services/${service.id}/`;
+        panel.appendChild(more);
+      }
+
+      stage.appendChild(panel);
+      panels.push(panel);
+    });
+
+    const moveIndicator = () => {
+      const active = tabs.find((t) => t.getAttribute("aria-selected") === "true");
+      if (!active) return;
+      indicator.style.setProperty("--ind-y", `${active.offsetTop}px`);
+      indicator.style.setProperty("--ind-h", `${active.offsetHeight}px`);
+      indicator.style.setProperty("--ind-x", `${active.offsetLeft}px`);
+      indicator.style.setProperty("--ind-w", `${active.offsetWidth}px`);
+    };
+
+    const select = (index, focus) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].classList.toggle("is-active", on);
       });
-      panel.appendChild(chips);
+      moveIndicator();
+      if (focus) tabs[index].focus();
+      // keep the chosen tab visible in the horizontal strip on small screens
+      if (tablist.scrollWidth > tablist.clientWidth) {
+        const t = tabs[index];
+        tablist.scrollTo({ left: t.offsetLeft - 16, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      }
+    };
 
+<<<<<<< HEAD
       const cta = el("a", "action-link", `Inquire about ${service.title} →`);
       cta.href = `/contact/?service=${encodeURIComponent(service.title)}`;
       panel.appendChild(cta);
@@ -421,11 +486,54 @@
         const open = btn.getAttribute("aria-expanded") === "true";
         btn.setAttribute("aria-expanded", String(!open));
         panel.hidden = open;
+=======
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(i, false));
+      tab.addEventListener("keydown", (e) => {
+        const last = tabs.length - 1;
+        let next = null;
+        if (e.key === "ArrowDown" || e.key === "ArrowRight") next = i === last ? 0 : i + 1;
+        else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = i === 0 ? last : i - 1;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = last;
+        if (next === null) return;
+        e.preventDefault();
+        select(next, true);
+>>>>>>> dcd4453 (Add logo, Expertise services dropdown, and service explorer section)
       });
+    });
 
-      row.appendChild(btn);
-      row.appendChild(panel);
-      wrap.appendChild(row);
+    wrap.appendChild(tablist);
+    wrap.appendChild(stage);
+    select(0, false);
+
+    window.addEventListener("resize", moveIndicator);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveIndicator);
+  }
+
+  function setupNavDropdown() {
+    const item = document.querySelector(".nav-item.has-dropdown");
+    if (!item) return;
+    const caret = item.querySelector(".nav-caret");
+    const set = (open) => {
+      item.classList.toggle("is-open", open);
+      caret.setAttribute("aria-expanded", String(open));
+    };
+    caret.addEventListener("click", (e) => {
+      e.stopPropagation();
+      set(!item.classList.contains("is-open"));
+    });
+    document.addEventListener("click", (e) => {
+      if (!item.contains(e.target)) set(false);
+    });
+    item.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && item.classList.contains("is-open")) {
+        set(false);
+        caret.focus();
+      }
+    });
+    item.addEventListener("focusout", (e) => {
+      if (!item.contains(e.relatedTarget)) set(false);
     });
   }
 
@@ -597,7 +705,7 @@
     }
 
     renderDisciplines(data.disciplines, "home-disciplines-grid");
-    renderServiceAccordion(data.services, "home-services-accordion");
+    renderServiceExplorer(data.services, "home-services-explorer");
     renderTimeline(data.experience, "home-timeline-ledger");
     renderQuoteStage(data.testimonials, "home-quote-stage");
     setupContactForm(data, "contact-form");
@@ -654,7 +762,7 @@
       }))
     });
     renderDisciplines(data.disciplines, "services-disciplines-grid");
-    renderServiceAccordion(data.services, "services-accordion");
+    renderServiceExplorer(data.services, "services-explorer");
     renderQuoteStage(data.testimonials, "services-quote-stage");
   }
 
@@ -849,6 +957,7 @@
   async function init() {
     setupThemeToggle();
     setupMobileDrawer();
+    setupNavDropdown();
     setupDialog();
     setupScrollIndicator();
 

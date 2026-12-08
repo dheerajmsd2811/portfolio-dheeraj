@@ -1018,62 +1018,6 @@ img {
   color: var(--ink);
 }
 
-.service-rows {
-  border-top: 1px solid var(--border);
-}
-
-.service-row {
-  border-bottom: 1px solid var(--border);
-}
-
-.service-trigger {
-  width: 100%;
-  background: none;
-  border: none;
-  color: inherit;
-  padding: 1.3rem 0;
-  display: grid;
-  grid-template-columns: 3.25rem 1fr auto;
-  align-items: center;
-  gap: 1rem;
-  text-align: left;
-  cursor: pointer;
-}
-
-.service-trigger-title {
-  font-size: clamp(1.18rem, 2vw, 1.6rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.service-circle {
-  width: 2.3rem;
-  height: 2.3rem;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  display: grid;
-  place-items: center;
-  transition: transform 0.28s var(--ease), background-color 0.28s var(--ease), border-color 0.28s var(--ease), color 0.28s var(--ease);
-}
-
-.service-trigger[aria-expanded="true"] .service-circle,
-.service-trigger:hover .service-circle {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-  transform: rotate(45deg);
-}
-
-.service-panel {
-  padding: 0 0 1.5rem 4.25rem;
-  display: grid;
-  gap: 0.9rem;
-}
-
-.service-panel[hidden] {
-  display: none;
-}
-
 /* Timeline & Editorial Quote Switcher */
 .timeline-ledger {
   border-top: 1px solid var(--border);
@@ -1501,10 +1445,6 @@ img {
     grid-template-columns: 1fr;
     gap: 0.35rem;
   }
-
-  .service-panel {
-    padding-left: 0;
-  }
 }
 
 @media (max-width: 560px) {
@@ -1615,3 +1555,389 @@ img {
   }
 }
 
+<<<<<<< HEAD
+=======
+
+
+/* ---------- Expertise dropdown (desktop header) ---------- */
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.nav-caret {
+  display: grid;
+  place-items: center;
+  padding: 0.4rem 0.3rem;
+  background: none;
+  border: 0;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.25s var(--ease);
+}
+
+.nav-caret svg {
+  transition: transform 0.3s var(--ease);
+}
+
+.nav-item:hover .nav-caret,
+.nav-item.is-open .nav-caret {
+  color: var(--ink);
+}
+
+.nav-item.is-open .nav-caret svg {
+  transform: rotate(180deg);
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 60;
+  padding-top: 0.85rem; /* invisible bridge so the menu doesn't close while the pointer travels */
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.22s var(--ease), transform 0.22s var(--ease), visibility 0.22s;
+}
+
+.nav-item.is-open .nav-dropdown,
+.nav-item:has(:focus-visible) .nav-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+  .nav-item:hover .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .nav-item:hover .nav-caret svg {
+    transform: rotate(180deg);
+  }
+}
+
+.nav-dropdown-panel {
+  width: min(31rem, 92vw);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem;
+  padding: 0.55rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32);
+}
+
+.nav-links .nav-dropdown a {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+.nav-links .nav-dropdown a::after {
+  display: none;
+}
+
+.nav-links .nav-dropdown a:hover,
+.nav-links .nav-dropdown a:focus-visible {
+  background: var(--surface-subtle);
+}
+
+.dd-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.dd-desc {
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.nav-links .nav-dropdown .dd-all {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.3rem;
+  padding: 0.8rem;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 10px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.nav-links .nav-dropdown .dd-all:hover {
+  color: var(--accent);
+}
+
+/* ---------- Expertise item in the mobile drawer ---------- */
+.drawer-group-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-drawer-links .drawer-group-row a {
+  flex: 1;
+  border-bottom: 0;
+}
+
+.drawer-sub-toggle {
+  width: 3.25rem;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  font-size: 1.7rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease);
+}
+
+.drawer-sub-toggle[aria-expanded="true"] {
+  transform: rotate(45deg);
+}
+
+.drawer-sub {
+  display: grid;
+  padding: 0.1rem 0 0.8rem 2.3rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.drawer-sub[hidden] {
+  display: none;
+}
+
+.mobile-drawer-links .drawer-sub a {
+  padding: 0.55rem 0;
+  border-bottom: 0;
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+}
+
+.mobile-drawer-links .drawer-sub a:hover {
+  color: var(--ink);
+}
+
+/* ---------- Service explorer (replaces the accordion) ---------- */
+.svc-explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  align-items: start;
+}
+
+.svc-tabs {
+  position: relative;
+  display: grid;
+  border-left: 1px solid var(--border);
+}
+
+.svc-indicator {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: var(--ind-h, 0);
+  background: var(--accent);
+  transform: translateY(var(--ind-y, 0));
+  transition: transform 0.45s var(--ease), height 0.45s var(--ease);
+}
+
+.svc-tab {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  align-items: baseline;
+  padding: 1.05rem 0 1.05rem 1.4rem;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-family: inherit;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: color 0.25s var(--ease);
+}
+
+.svc-tab:hover,
+.svc-tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.svc-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.svc-tab-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+  transition: color 0.25s var(--ease);
+}
+
+.svc-tab[aria-selected="true"] .svc-tab-index {
+  color: var(--accent);
+}
+
+.svc-stage {
+  display: grid; /* all panels share one cell, so the card keeps the height of the tallest one */
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.svc-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.svc-panel.is-active {
+  visibility: visible;
+  opacity: 1;
+  animation: svcPanelIn 0.4s var(--ease) both;
+}
+
+.svc-panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+@keyframes svcPanelIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.svc-panel-title {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.svc-panel-summary {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.svc-panel-label {
+  margin: 2rem 0 0.7rem;
+}
+
+.svc-deliverables {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.75rem;
+}
+
+.svc-deliverables li {
+  position: relative;
+  padding: 0.75rem 0 0.75rem 1.6rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.svc-deliverables li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 1.05rem;
+  width: 0.6rem;
+  height: 0.32rem;
+  border-left: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(-45deg);
+}
+
+.svc-panel-cta {
+  margin-top: 1.75rem;
+}
+
+@media (max-width: 860px) {
+  .svc-explorer {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .svc-tabs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    border-left: 0;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+
+  .svc-indicator {
+    display: none;
+  }
+
+  .svc-tab {
+    display: block;
+    flex: none;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    scroll-snap-align: start;
+    transition: color 0.25s var(--ease), background-color 0.25s var(--ease), border-color 0.25s var(--ease);
+  }
+
+  .svc-tab-index {
+    display: none;
+  }
+
+  .svc-tab[aria-selected="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+}
+
+@media (max-width: 560px) {
+  .svc-deliverables {
+    grid-template-columns: 1fr;
+  }
+
+  .svc-panel-cta {
+    width: 100%;
+  }
+}
+
+/* The dropdown is for desktop; below 860px the drawer takes over */
+@media (max-width: 860px) {
+  .nav-dropdown {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-panel.is-active {
+    animation: none;
+  }
+}
+>>>>>>> dcd4453 (Add logo, Expertise services dropdown, and service explorer section)
