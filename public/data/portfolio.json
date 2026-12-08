@@ -32,7 +32,7 @@
     "aboutLead": "I'm Dheeraj Kumar — a Bangalore-based Web Developer & UI/UX Designer turning complex business ideas into clear, dependable websites.",
     "about": [
       "Holding a Bachelor of Science in UX Design & Development, I bridge visual hierarchy with practical front-end, Shopify, and CMS engineering so websites feel intentional and load reliably on every device.",
-      "Over 5 years across agency teams (Brandshark, Buzzzcraft, Shopamarketing) and freelance collaborations, I've delivered 100+ live websites for real estate, healthcare, retail, e-commerce, and corporate clients in India, Australia, and the UAE.",
+      "Over 5 years across companies and agency teams (Bova Technologies, Shopamarketing, Buzzzcraft, Brandshark) and freelance collaborations, I've delivered 100+ live websites for real estate, healthcare, retail, e-commerce, and corporate clients in India, Australia, and the UAE.",
       "My focus stays consistent across every build: structured layout systems, responsive precision, clean handoff, and thoughtful interactive details that serve the user rather than distract."
     ],
     "socials": [
@@ -337,21 +337,28 @@
   ],
   "experience": [
     {
-      "period": "2023",
+      "period": "2026 – Present",
+      "role": "Web Developer",
+      "company": "Bova Technologies (KlipIt)",
+      "type": "Work",
+      "details": "Building and shipping web experiences for KlipIt, with a focus on clean, responsive interfaces and reliable performance."
+    },
+    {
+      "period": "2023 – 2025",
       "role": "WordPress Developer",
       "company": "Shopamarketing",
       "type": "Work",
       "details": "Built and maintained conversion-focused WordPress websites, custom Elementor layouts, and responsive client experiences."
     },
     {
-      "period": "2022",
+      "period": "2022 – 2023",
       "role": "Web Developer",
       "company": "Buzzzcraft",
       "type": "Work",
       "details": "Designed and developed user-friendly, visually engaging brand platforms aligned with client business goals."
     },
     {
-      "period": "2021",
+      "period": "2021 – 2022",
       "role": "Web Developer",
       "company": "Brandshark",
       "type": "Work",

@@ -35,3 +35,13 @@ python -m unittest discover -s tests -v
 
 - **Full-stack (with `/api/contact` & `/api/projects`):** Push to GitHub and deploy on Render's free tier using `render.yaml`.
 - **Static / Edge Hosting:** Deploy `public/` directly on Cloudflare Pages / Workers or Netlify.
+
+## SEO
+
+Every page has a unique title and meta description, canonical URL, Open Graph and Twitter cards (using `public/assets/og-image.png`), geo tags, and JSON-LD structured data (WebSite, Person, ProfessionalService, breadcrumbs; the services and project lists are generated from `portfolio.json`). `sitemap.xml` and `robots.txt` are generated with your real domain.
+
+- Pages use a `{{SITE_URL}}` placeholder that `server.py` replaces at request time. In production set the environment variable `SITE_URL` (for example `https://www.yourdomain.com`) on Render; without it, the domain is taken from the request headers.
+- `/about` redirects to `/about/` and `/contact-me/` to `/contact/` (301) so there is one URL per page.
+- If you deploy `public/` to static hosting instead, replace `{{SITE_URL}}` in the files with your domain first (e.g. `sed -i 's#{{SITE_URL}}#https://www.yourdomain.com#g'` on the HTML, XML and TXT files).
+- After deploying, submit `/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
+

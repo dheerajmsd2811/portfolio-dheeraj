@@ -617,7 +617,35 @@
     renderQuoteStage(data.testimonials, "about-quote-stage");
   }
 
+  function injectJsonLd(id, obj) {
+    let node = document.getElementById(id);
+    if (!node) {
+      node = document.createElement("script");
+      node.type = "application/ld+json";
+      node.id = id;
+      document.head.appendChild(node);
+    }
+    node.textContent = JSON.stringify({ "@context": "https://schema.org", ...obj });
+  }
+
   function renderServicesPage(data) {
+    const origin = window.location.origin;
+    injectJsonLd("ld-services", {
+      "@type": "ItemList",
+      name: "Services by Dheeraj Kumar",
+      itemListElement: (data.services || []).map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "Service",
+          name: s.title,
+          description: s.summary,
+          serviceType: s.title,
+          provider: { "@id": `${origin}/#person` },
+          areaServed: ["India", "Australia", "United Arab Emirates"]
+        }
+      }))
+    });
     renderDisciplines(data.disciplines, "services-disciplines-grid");
     renderServiceAccordion(data.services, "services-accordion");
     renderQuoteStage(data.testimonials, "services-quote-stage");
@@ -625,6 +653,24 @@
 
   function renderPortfolioPage(data) {
     const projects = data.projects || [];
+    injectJsonLd("ld-projects", {
+      "@type": "ItemList",
+      name: "Selected projects by Dheeraj Kumar",
+      numberOfItems: projects.length,
+      itemListElement: projects.map((p, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: {
+          "@type": "CreativeWork",
+          name: p.title,
+          description: p.summary,
+          url: p.liveUrl || undefined,
+          genre: p.category,
+          keywords: (p.tags || []).join(", "),
+          creator: { "@id": `${window.location.origin}/#person` }
+        }
+      }))
+    });
     const params = new URLSearchParams(window.location.search);
     const initialCategory = params.get("category");
     if (initialCategory) state.activeCategory = initialCategory;
