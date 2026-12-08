@@ -148,11 +148,6 @@ img {
   text-decoration: none;
 }
 
-.brand-logo {
-  flex: none;
-  display: block;
-}
-
 .brand-wordmark {
   font-weight: 700;
   font-size: 0.94rem;
@@ -1560,11 +1555,6 @@ img {
   }
 }
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
->>>>>>> eff33f254dd14d93c685fa04ea733823abfe97e8
 
 
 /* ---------- Expertise dropdown (desktop header) ---------- */
@@ -1948,7 +1938,3 @@ img {
     animation: none;
   }
 }
-<<<<<<< HEAD
-=======
->>>>>>> dcd4453 (Add logo, Expertise services dropdown, and service explorer section)
->>>>>>> eff33f254dd14d93c685fa04ea733823abfe97e8

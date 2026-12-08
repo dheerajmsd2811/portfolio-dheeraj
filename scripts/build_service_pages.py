@@ -235,10 +235,6 @@ def build_page(slug: str, svc: dict) -> str:
   <meta name="twitter:image" content="{img}" />
   <meta name="twitter:image:alt" content="{e(IMG_ALT)}" />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
-<<<<<<< HEAD
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-=======
->>>>>>> eff33f254dd14d93c685fa04ea733823abfe97e8
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="{FONTS}" />

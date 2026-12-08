@@ -470,26 +470,6 @@
       }
     };
 
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-      const cta = el("a", "action-link", `Inquire about ${service.title} →`);
-      cta.href = `/contact/?service=${encodeURIComponent(service.title)}`;
-      panel.appendChild(cta);
-
-      if (service.id) {
-        const more = el("a", "action-link", `Read more about ${service.title} →`);
-        more.href = `/services/${service.id}/`;
-        more.style.marginLeft = "1.25rem";
-        panel.appendChild(more);
-      }
-
-      btn.addEventListener("click", () => {
-        const open = btn.getAttribute("aria-expanded") === "true";
-        btn.setAttribute("aria-expanded", String(!open));
-        panel.hidden = open;
-=======
->>>>>>> eff33f254dd14d93c685fa04ea733823abfe97e8
     tabs.forEach((tab, i) => {
       tab.addEventListener("click", () => select(i, false));
       tab.addEventListener("keydown", (e) => {
@@ -502,10 +482,6 @@
         if (next === null) return;
         e.preventDefault();
         select(next, true);
-<<<<<<< HEAD
-=======
->>>>>>> dcd4453 (Add logo, Expertise services dropdown, and service explorer section)
->>>>>>> eff33f254dd14d93c685fa04ea733823abfe97e8
       });
     });
 
