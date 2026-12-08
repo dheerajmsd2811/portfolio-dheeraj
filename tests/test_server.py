@@ -68,13 +68,13 @@ class PortfolioServerTests(unittest.TestCase):
         with urllib.request.urlopen(self._url("/api/portfolio")) as resp:
             self.assertEqual(resp.status, 200)
             data = json.loads(resp.read())
-            self.assertEqual(len(data["projects"]), 9)
-            self.assertEqual(len(data["services"]), 5)
+            self.assertEqual(len(data["projects"]), 12)
+            self.assertEqual(len(data["services"]), 6)
             self.assertEqual(len(data["disciplines"]), 3)
             self.assertEqual(len(data["testimonials"]), 3)
             self.assertEqual(data["projects"][0]["image"], "")
 
-        with urllib.request.urlopen(self._url("/api/projects?category=WordPress%20Web%20Design&q=dental")) as resp:
+        with urllib.request.urlopen(self._url("/api/projects?category=Website%20Development&q=dental")) as resp:
             self.assertEqual(resp.status, 200)
             filtered = json.loads(resp.read())
             self.assertEqual(filtered["count"], 1)
