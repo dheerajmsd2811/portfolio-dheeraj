@@ -187,25 +187,25 @@ def jsonld(obj: dict) -> str:
 
 
 def build_page(slug: str, svc: dict) -> str:
-    path = f"/services/{slug}/"
+    path = svc.get("path", f"/services/{slug}/")
     url = "{{SITE_URL}}" + path
     img = "{{SITE_URL}}/assets/og-image.png"
     title, desc = svc["title"], svc["desc"]
     graph = [
-        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en",
+        {"@type": "WebPage", "@id": url + "#webpage", "url": url, "name": title, "description": desc, "inLanguage": "en-IN",
          "isPartOf": {"@id": "{{SITE_URL}}/#website"}},
-        {"@type": "Service", "@id": url + "#service", "name": svc["name"], "description": svc["lead"], "serviceType": svc["name"],
-         "url": url, "areaServed": ["India", "Australia", "United Arab Emirates"],
+        {"@type": "Service", "@id": url + "#service", "name": svc["name"], "description": svc["lead"], "serviceType": svc.get("service_type", svc["name"]),
+         "url": url, "areaServed": svc.get("area", ["India", "Australia", "United Arab Emirates"]),
          "provider": {"@type": "Person", "@id": "{{SITE_URL}}/#person", "name": "Dheeraj Kumar", "url": "{{SITE_URL}}/"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": "{{SITE_URL}}/"},
-            {"@type": "ListItem", "position": 2, "name": "Services", "item": "{{SITE_URL}}/services/"},
-            {"@type": "ListItem", "position": 3, "name": svc["name"], "item": url}]},
+            *([] if svc.get("path") else [{"@type": "ListItem", "position": 2, "name": "Services", "item": "{{SITE_URL}}/services/"}]),
+            {"@type": "ListItem", "position": 2 if svc.get("path") else 3, "name": svc["name"], "item": url}]},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in svc["faqs"]]},
     ]
     head = f'''<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en-IN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -213,6 +213,8 @@ def build_page(slug: str, svc: dict) -> str:
   <meta name="description" content="{e(desc)}" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="{url}" />
+  <link rel="alternate" hreflang="en-IN" href="{url}" />
+  <link rel="alternate" hreflang="x-default" href="{url}" />
   <meta name="author" content="Dheeraj Kumar" />
   <meta name="theme-color" content="#0e0f11" />
   <meta name="geo.region" content="IN-KA" />
@@ -243,7 +245,7 @@ def build_page(slug: str, svc: dict) -> str:
   {theme_script}
 </head>
 '''
-    quote = f"/contact/?service={svc['name'].replace(' ', '%20').replace('/', '%2F')}"
+    quote = f"/contact/?service={svc.get('quote_service', svc['name']).replace(' ', '%20').replace('/', '%2F')}"
     included = "\n".join(f"            <li>{e(i)}</li>" for i in svc["included"])
     body_paras = "\n".join(f"            <p>{e(p)}</p>" for p in svc["body"])
     steps = "\n".join(
@@ -253,6 +255,7 @@ def build_page(slug: str, svc: dict) -> str:
     related = "\n".join(
         f'            <a href="/services/{r}/">{e(SERVICES[r]["name"])} →</a>' for r in svc["related"])
     projects_html = ""
+    projects_title = svc.get("projects_title", "Shopify Stores I've Built")
     if svc.get("projects"):
         items = "\n".join(
             f'            <li><a href="{e(PROJECTS[p]["liveUrl"])}" target="_blank" rel="noopener noreferrer">{e(PROJECTS[p]["title"])} ↗</a> — {e(PROJECTS[p]["summary"])}</li>'
@@ -261,7 +264,7 @@ def build_page(slug: str, svc: dict) -> str:
     <section class="section section-bordered">
       <div class="wrap">
         <p class="mono muted-copy">Selected work</p>
-        <h2 class="section-title">Shopify Stores I've Built</h2>
+        <h2 class="section-title">{e(projects_title)}</h2>
         <ul class="seo-list seo-projects">
 {items}
         </ul>
@@ -351,10 +354,86 @@ for slug, svc in SERVICES.items():
     (out / "index.html").write_text(build_page(slug, svc), encoding="utf-8")
     print("wrote", out / "index.html")
 
+
+# ---- location landing pages (served at /<slug>/) ----
+LOCATIONS = {
+    "freelance-web-developer-bangalore": {
+        "path": "/freelance-web-developer-bangalore/",
+        "title": "Hire a Freelance Web Developer in Bangalore | Dheeraj Kumar",
+        "name": "Freelance Web Developer in Bangalore",
+        "service_type": "Web Development",
+        "quote_service": "Web Development",
+        "area": [
+            {"@type": "City", "name": "Bengaluru"},
+            {"@type": "State", "name": "Karnataka"},
+            {"@type": "Country", "name": "India"},
+        ],
+        "h1": "Freelance Web Developer in Bangalore",
+        "desc": "Hire a freelance web developer in Bangalore for business websites, Shopify stores and WordPress. Direct communication, clear timelines, 100+ sites delivered.",
+        "lead": "A Bengaluru-based freelance web developer for startups, small businesses and brands that want a fast, professional website without agency overhead.",
+        "body": [
+            "I'm based in Bengaluru and work directly with business owners, founders and marketing teams. You speak to the person who designs and builds your site, so decisions are quick, nothing gets lost in handoffs and you always know where the project stands.",
+            "Hiring a freelancer rather than an agency usually means a smaller team, more direct communication and a more flexible way of working. It suits businesses that know what they need and want it built well, from a single-page launch site to a multi-page company website or an online store.",
+            "With 5+ years of experience and 100+ live websites, I work across WordPress, Shopify and custom HTML, CSS and JavaScript, so I can recommend the platform that fits your budget and goals instead of forcing one approach. Every project is planned in clear stages, with scope and timeline agreed before work begins.",
+        ],
+        "included": ["Business websites and landing pages", "Shopify stores and theme customisation", "WordPress and CMS builds you can edit yourself", "UI/UX design and responsive layouts", "On-page SEO basics: titles, descriptions, clean URLs, structured data", "Maintenance and fixes for existing websites"],
+        "process": PROCESS_DEFAULT,
+        "projects": ["the-estates", "rs-dental-group", "sbl-corp"],
+        "projects_title": "Recent Websites I've Built",
+        "faqs": [
+            ("Do you work with businesses in Bangalore?", "Yes. I'm based in Bengaluru and work with local startups, small businesses and professionals, as well as clients elsewhere in India and overseas. Most communication happens over calls, chat and email, which keeps projects moving quickly."),
+            ("Why hire a freelance web developer instead of an agency?", "You work directly with the person building your site, which means faster answers and fewer layers between you and the work. Agencies can suit very large projects; for most business websites and online stores, a dedicated freelancer is a flexible and practical option."),
+            ("What affects the cost of a website?", "Mainly the number of pages, the amount of custom design and functionality, whether you need e-commerce, and how much content is ready. I share a clear scope and quote after understanding your requirements, so there are no surprises."),
+            ("How long does a website take to build?", "A focused business website usually takes a few weeks, while online stores and custom builds take longer. I confirm a timeline once the scope is agreed."),
+            ("Can you redesign or fix my existing website?", "Yes. I can redesign, speed up or repair existing WordPress, Shopify and custom websites, and provide ongoing website management after launch."),
+        ],
+        "related": ["web-development", "shopify-development", "cms-development"],
+    },
+    "freelance-web-developer-india": {
+        "path": "/freelance-web-developer-india/",
+        "title": "Hire a Freelance Web Developer in India | Dheeraj Kumar",
+        "name": "Freelance Web Developer in India",
+        "service_type": "Web Development",
+        "quote_service": "Web Development",
+        "area": [
+            {"@type": "Country", "name": "India"},
+            {"@type": "Country", "name": "Australia"},
+            {"@type": "Country", "name": "United Arab Emirates"},
+        ],
+        "h1": "Freelance Web Developer in India",
+        "desc": "Freelance web developer in India for custom websites, Shopify stores and WordPress. Remote-friendly, serving clients across India, Australia and the UAE.",
+        "lead": "Remote-first web development for businesses anywhere in India: custom websites, Shopify stores and WordPress, delivered by one dedicated developer.",
+        "body": [
+            "I work with clients across India from my base in Bengaluru, whether you're in Mumbai, Delhi NCR, Hyderabad, Chennai, Pune or a smaller city. Projects run online through calls, shared documents and regular progress updates, so location is never a barrier.",
+            "Alongside Indian businesses, I've delivered websites for clients in Australia and the UAE, including a bilingual English and Arabic Shopify store with multi-currency pricing. That experience helps when your customers are international as well as local.",
+            "You get one point of contact from first call to launch: planning, design, development, testing and handover. I build with WordPress, Shopify or custom code depending on what suits your business, and every site is responsive, fast and set up with a search-friendly structure from the start.",
+        ],
+        "included": ["Custom business and corporate websites", "Shopify stores for Indian and international customers", "WordPress websites with easy content editing", "Responsive, mobile-first design", "Search-friendly structure and structured data", "Post-launch support and website management"],
+        "process": PROCESS_DEFAULT,
+        "projects": ["oud-alfaisal", "rs-dental-group", "fifth-designs"],
+        "projects_title": "Selected Websites I've Built",
+        "faqs": [
+            ("Can you work with clients outside Bangalore?", "Yes. Most of my work is done remotely, so I work with businesses across India and abroad. We stay in touch through video calls, chat and email, with clear milestones throughout."),
+            ("Do you build online stores?", "Yes. I build Shopify stores, shaping the store structure, product pages and checkout experience around your customers, and connecting the payment and shipping options the platform supports."),
+            ("Which technologies do you use?", "WordPress, Shopify, and custom HTML, CSS and JavaScript, chosen according to your goals, budget and how often you want to update content yourself."),
+            ("How do we get started?", "Send a short brief through the contact form with what you need, your timeline and any reference websites you like. I'll reply with questions or a proposed scope and next steps."),
+            ("Do you also work with international clients?", "Yes. I've worked with clients in Australia and the UAE and can adapt to different time zones."),
+        ],
+        "related": ["web-development", "shopify-development", "responsive-design"],
+    },
+}
+
+for slug, svc in LOCATIONS.items():
+    out = PUBLIC / slug
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(build_page(slug, svc), encoding="utf-8")
+    print("wrote", out / "index.html")
+
 # ---- sitemap ----
 today = date.today().isoformat()
 entries = [("/", "1.0", "weekly"), ("/portfolio/", "0.9", "weekly"), ("/services/", "0.9", "monthly")]
 entries += [(f"/services/{s}/", "0.8", "monthly") for s in SERVICE_ORDER if s in SERVICES]
+entries += [(f"/{s}/", "0.9", "monthly") for s in LOCATIONS]
 entries += [("/about/", "0.7", "monthly"), ("/contact/", "0.7", "yearly")]
 xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for loc, prio, freq in entries:

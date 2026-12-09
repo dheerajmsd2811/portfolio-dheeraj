@@ -51,3 +51,7 @@ Each service has its own page at `/services/<service>/` with unique copy, proces
 
 
 After editing `public/data/portfolio.json`, run `python scripts/prerender.py` (updates the text search engines read), then `python scripts/build_service_pages.py`.
+
+### Location landing pages
+
+`/freelance-web-developer-bangalore/` and `/freelance-web-developer-india/` target local and national "hire a freelance web developer" searches. They are defined in the `LOCATIONS` dict in `scripts/build_service_pages.py` and generated with the service pages. Pages declare `en-IN` language and `hreflang` (en-IN and x-default).
