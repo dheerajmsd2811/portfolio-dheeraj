@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { createServer } from 'vite';
-const SITE = (process.env.SITE_URL || 'https://dheeraj-the-developer.vercel.app').replace(/\/$/, '');const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true } });
+const SITE = (process.env.SITE_URL || '').replace(/\/$/, '');
+const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true } });
 const load = (f) => vite.ssrLoadModule(`/src/data/${f}.ts`);
 const [p, s, b, { PAGE_META }] = await Promise.all(['portfolio', 'services', 'blog', 'seo'].map(load));
 await vite.close();

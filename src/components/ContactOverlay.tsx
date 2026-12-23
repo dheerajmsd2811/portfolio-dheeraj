@@ -6,6 +6,9 @@ import { BrandWordmark, WaveText } from './BrandMark';
 import { ContactHandIllustration } from './Illustrations';
 import { useRouter } from './RouterContext';
 
+// Free key from https://web3forms.com (safe to expose in client code).
+const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY_HERE';
+
 /**
  * Exact two26.studio serpentine DrawSVG wipe transition (`viewBox="0 0 998 901"`,
  * `stroke-width="1600"`) into Signal Cherry Red `#E11D38`.
@@ -83,13 +86,15 @@ export const ContactOverlay: React.FC = () => {
     e.preventDefault();
     if (status === 'sending') return;
     const honey = new FormData(e.currentTarget).get('_honey');
+    if (honey) return; // spam trap
     setStatus('sending');
     try {
-      // FormSubmit emails each enquiry to the address below (activate once from the inbox).
-      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+      // Web3Forms emails each enquiry to the inbox linked to WEB3FORMS_KEY.
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ name, email, service, message, _honey: honey, _subject: `[Portfolio] ${service} enquiry from ${name}` }),
+        body: JSON.stringify({ access_key: WEB3FORMS_KEY, name, email, service, message, subject: `[Portfolio] ${service} enquiry from ${name}` }),
+        signal: AbortSignal.timeout(10000),
       });
       const data = await res.json();
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message);
