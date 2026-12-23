@@ -2,7 +2,7 @@ import { SERVICES } from '../data/services';
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PROFILE } from '../data/portfolio';
+import { PROFILE, THEMES_URL } from '../data/portfolio';
 import { BrandWordmark, CtaPillButton, WaveText } from './BrandMark';
 import { useRouter } from './RouterContext';
 
@@ -106,6 +106,9 @@ export const Footer: React.FC = () => {
                 <button type="button" onClick={() => navigate('/about')} className="footer-link">
                   <WaveText text="About me" />
                 </button>
+                <a href={THEMES_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
+                  <WaveText text="Portfolio themes" />
+                </a>
               </div>
 
               <div className="footer-links-block">

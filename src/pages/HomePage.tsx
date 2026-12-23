@@ -8,8 +8,7 @@ import {
   PROFILE,
   PROJECTS,
   SERVICES,
-  TESTIMONIALS,
-} from '../data/portfolio';
+  TESTIMONIALS, openThemes } from '../data/portfolio';
 import { CtaPillButton } from '../components/BrandMark';
 import {
   HeroScene,
@@ -419,6 +418,7 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
 
         <div className="projects-more">
           <CtaPillButton label={`See all ${PROJECTS.length} projects`} onClick={() => navigate('/work')} />
+          <CtaPillButton label="Explore my portfolio themes" onClick={openThemes} />
         </div>
       </section>
 

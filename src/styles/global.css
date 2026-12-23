@@ -1151,3 +1151,6 @@ a:hover .wave-char, button:hover .wave-char { transform: translateY(-0.18em); }
 .contact-status { margin: 0; color: #fff; font-size: 1rem; font-weight: 600; }
 .contact-status:empty { display: none; }
 .contact-submit-btn { font-size: 1rem; }
+.navbar-right { gap: 0.42em; }
+.projects-more { flex-wrap: wrap; gap: 0.75rem; }
+@media (max-width: 1099px) { .navbar-link-btn--themes { display: none; } }

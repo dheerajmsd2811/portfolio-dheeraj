@@ -920,3 +920,6 @@ export const TOOLKIT_GROUPS = [
   { title: 'UI/UX & Craft', items: ['User Flows', 'Wireframes', 'Adobe XD', 'Photoshop', 'Prototyping'] },
   { title: 'Speed & SEO', items: ['On-Page SEO', 'Schema JSON-LD', 'Core Web Vitals', 'Backups', 'Accessibility'] },
 ];
+
+export const THEMES_URL = 'https://dheeraj-theme-collection.vercel.app/';
+export const openThemes = () => window.open(THEMES_URL, '_blank', 'noopener,noreferrer');

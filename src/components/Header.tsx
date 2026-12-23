@@ -1,7 +1,7 @@
 import { SERVICES } from '../data/services';
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PROFILE, openThemes } from '../data/portfolio';
 import { BrandWordmark, CtaPillButton, StrokeNavPill } from './BrandMark';
 import { useRouter } from './RouterContext';
 
@@ -117,6 +117,7 @@ export const Header: React.FC = () => {
 
           {/* Right call to action */}
           <div className="navbar-right">
+            <StrokeNavPill label="Themes" onClick={openThemes} className="navbar-link-btn--themes" />
             <CtaPillButton label="Let’s Talk" onClick={() => openContact('New project inquiry')} />
           </div>
 
@@ -150,6 +151,7 @@ export const Header: React.FC = () => {
           </div>
           <button type="button" onClick={() => handleNav('/blog')} className="ham-link">Blog</button>
           <button type="button" onClick={() => handleNav('/about')} className="ham-link">About me</button>
+          <button type="button" onClick={() => { setMenuOpen(false); openThemes(); }} className="ham-link">Themes</button>
           <div className="ham-cta">
             <CtaPillButton
               label="Let’s Talk"

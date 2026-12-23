@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { PROJECTS, ProjectCategory, ProjectRegion } from '../data/portfolio';
+import { PROJECTS, ProjectCategory, ProjectRegion, openThemes } from '../data/portfolio';
 import { CtaPillButton } from '../components/BrandMark';
 import { ProjectCard } from '../components/ProjectCard';
 import { useRouter } from '../components/RouterContext';
@@ -68,6 +68,10 @@ export const WorkPage: React.FC = () => {
             <CtaPillButton label="Reset filters" onClick={() => { setCategory('All'); setRegion('All'); }} />
           </div>
         )}
+
+        <div className="projects-more">
+          <CtaPillButton label="Explore my portfolio themes" onClick={openThemes} />
+        </div>
 
         <div className="projects-end">
           <div className="projects-end-inner-wrapper">
