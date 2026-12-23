@@ -1213,3 +1213,6 @@ html { overflow-x: clip; }
   .testimonial-card > *, .testimonial-card-left > * { min-width: 0; max-width: 100%; }
 }
 @media (max-width: 767px) { .testimonial-card { flex-direction: column; } .testimonial-card-left { display: contents; } .testimonial-heading { order: 1; } .testimonial-card-para { order: 2; } .testimonial-pfp { order: 3; margin-top: auto; } }
+/* Menu labels stay on one line instead of splitting mid-word */
+.footer-top-right-top .wave-text { flex-wrap: nowrap; white-space: nowrap; }
+.footer-top-right-top { gap: clamp(1rem, 2.5vw, 4rem); }

@@ -239,7 +239,8 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
       });
 
       // 5. Testimonials pinned scroll deck
-      if (testimonialsPinRef.current) {
+      // Phones show a swipe row, so pinning there would only add blank scroll.
+      if (testimonialsPinRef.current && window.matchMedia('(min-width: 768px)').matches) {
         ScrollTrigger.create({
           trigger: testimonialsPinRef.current,
           start: 'top top',
