@@ -1,5 +1,10 @@
-__pycache__/
-*.py[cod]
-/data/
-.DS_Store
-Thumbs.db
+
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+
+node_modules/
+dist/
+*.tsbuildinfo
+.env
