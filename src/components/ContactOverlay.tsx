@@ -7,7 +7,7 @@ import { ContactHandIllustration } from './Illustrations';
 import { useRouter } from './RouterContext';
 
 // Free key from https://web3forms.com (safe to expose in client code).
-const WEB3FORMS_KEY = 'YOUR_ACCESS_KEY_HERE';
+const WEB3FORMS_KEY = 'bc7ff2d9-5640-44b0-bcd1-f25e226fb743';
 
 /**
  * Exact two26.studio serpentine DrawSVG wipe transition (`viewBox="0 0 998 901"`,
