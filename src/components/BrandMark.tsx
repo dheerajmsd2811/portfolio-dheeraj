@@ -67,9 +67,10 @@ export const ArrowCircle: React.FC<{ className?: string; bg?: string; fg?: strin
  * marker draw animation on hover!
  */
 interface StrokeNavPillProps {
+  href?: string;
   label: string;
   active?: boolean;
-  onClick: () => void;
+  onClick?: () => void;
   icon?: React.ReactNode;
   className?: string;
 }
@@ -83,7 +84,10 @@ export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
   onClick,
   icon,
   className = '',
+  href,
 }) => {
+  const Tag: any = href ? 'a' : 'button';
+  const linkProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button' };
   const pathRef = useRef<SVGPathElement>(null);
 
   const onEnter = () => {
@@ -115,8 +119,8 @@ export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
   };
 
   return (
-    <button
-      type="button"
+    <Tag
+      {...linkProps}
       className={`navbar-link-btn ${active ? 'is-active' : ''} ${className}`}
       onClick={onClick}
       onMouseEnter={onEnter}
@@ -139,7 +143,7 @@ export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
         {icon}
         <span className="navlink-text">{label}</span>
       </span>
-    </button>
+    </Tag>
   );
 };
 
@@ -149,10 +153,14 @@ export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
  */
 export const CtaPillButton: React.FC<{
   label: string;
-  onClick: () => void;
+  onClick?: () => void;
+  href?: string;
   className?: string;
-}> = ({ label, onClick, className = '' }) => (
-  <button type="button" className={`cta-btn ${className}`} onClick={onClick}>
+}> = ({ label, onClick, href, className = '' }) => {
+  const Tag: any = href ? 'a' : 'button';
+  const linkProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button' };
+  return (
+  <Tag {...linkProps} className={`cta-btn ${className}`} onClick={onClick}>
     <span className="cta-btn-fill-hover" aria-hidden="true" />
     <span className="cta-text">{label}</span>
     <span className="cta-btn-arrow" aria-hidden="true">
@@ -166,8 +174,9 @@ export const CtaPillButton: React.FC<{
         />
       </svg>
     </span>
-  </button>
-);
+  </Tag>
+  );
+};
 
 export const WaveText: React.FC<{ text: string; className?: string }> = ({ text, className = '' }) => (
   <span className={`wave-text ${className}`} aria-label={text}>

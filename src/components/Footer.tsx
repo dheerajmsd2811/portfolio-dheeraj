@@ -107,7 +107,7 @@ export const Footer: React.FC = () => {
                   <WaveText text="About me" />
                 </button>
                 <a href={THEMES_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
-                  <WaveText text="Portfolio themes" />
+                  <WaveText text="Website Collections" />
                 </a>
               </div>
 

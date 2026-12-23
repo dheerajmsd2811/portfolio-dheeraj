@@ -922,4 +922,3 @@ export const TOOLKIT_GROUPS = [
 ];
 
 export const THEMES_URL = 'https://dheeraj-theme-collection.vercel.app/';
-export const openThemes = () => window.open(THEMES_URL, '_blank', 'noopener,noreferrer');

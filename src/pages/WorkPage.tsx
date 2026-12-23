@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { PROJECTS, ProjectCategory, ProjectRegion, openThemes } from '../data/portfolio';
+import { PROJECTS, ProjectCategory, ProjectRegion, THEMES_URL } from '../data/portfolio';
 import { CtaPillButton } from '../components/BrandMark';
 import { ProjectCard } from '../components/ProjectCard';
 import { useRouter } from '../components/RouterContext';
@@ -36,6 +36,10 @@ export const WorkPage: React.FC = () => {
             Online stores, business websites and UI/UX projects for clients in India, the UAE and Australia. See the kind of work I can do for your Bangalore business.
           </p>
 
+          <div className="work-collections">
+            <CtaPillButton label="Website Collections" href={THEMES_URL} />
+          </div>
+
           <div className="filter-bar">
             <div className="filter-group" role="group" aria-label="Filter by discipline">
               {CATEGORIES.map((cat) => (
@@ -68,10 +72,6 @@ export const WorkPage: React.FC = () => {
             <CtaPillButton label="Reset filters" onClick={() => { setCategory('All'); setRegion('All'); }} />
           </div>
         )}
-
-        <div className="projects-more">
-          <CtaPillButton label="Explore my portfolio themes" onClick={openThemes} />
-        </div>
 
         <div className="projects-end">
           <div className="projects-end-inner-wrapper">

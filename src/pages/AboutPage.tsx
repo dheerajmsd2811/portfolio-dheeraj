@@ -1,5 +1,5 @@
 import React from 'react';
-import { EXPERIENCE, PROFILE, TOOLKIT_GROUPS, openThemes } from '../data/portfolio';
+import { EXPERIENCE, PROFILE, TOOLKIT_GROUPS, THEMES_URL } from '../data/portfolio';
 import { CtaPillButton, StrokeNavPill } from '../components/BrandMark';
 import { useRouter } from '../components/RouterContext';
 
@@ -22,7 +22,7 @@ export const AboutPage: React.FC = () => {
             <div className="about-hero-actions">
               <CtaPillButton label="Let’s Talk" onClick={() => openContact('Let’s collaborate')} />
               <StrokeNavPill label="See selected work" onClick={() => navigate('/work')} />
-              <StrokeNavPill label="My portfolio themes" onClick={openThemes} />
+              <StrokeNavPill label="Website Collections" href={THEMES_URL} />
             </div>
           </div>
 
