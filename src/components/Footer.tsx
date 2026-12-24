@@ -8,12 +8,10 @@ import { useRouter } from './RouterContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/**
- * Exact two26.studio footer structure:
- * - `.footer-top`: space-between (`footer-top-left` max-width 22.125em with BLACK Let's Talk pill + Email,
- *   `footer-top-right` max-width 38% with Main Menu + Socials on top and Handmade note + City on bottom)
- * - `.footer-btm`: copyright flush above giant `#ECEAE5` stretched wordmark (`scaleY 0.15 -> 1`).
- */
+function isPlainClick(e: React.MouseEvent<HTMLAnchorElement>): boolean {
+  return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
 export const Footer: React.FC = () => {
   const { navigate, openContact } = useRouter();
   const footerRef = useRef<HTMLElement>(null);
@@ -43,9 +41,15 @@ export const Footer: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
+  const linkClick = (to: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (isPlainClick(e)) {
+      e.preventDefault();
+      navigate(to);
+    }
+  };
+
   return (
     <footer ref={footerRef} className="footer" id="footer">
-      {/* Tonal loop texture + exact #f76204 orange gradient overlay */}
       <svg
         className="footer-texture"
         viewBox="0 0 1440 900"
@@ -72,14 +76,28 @@ export const Footer: React.FC = () => {
 
       <div className="footer-wrapper">
         <div className="footer-top">
-          {/* Left column: Heading + BLACK base Let's Talk pill + Email */}
           <div className="footer-top-left">
             <h2 className="footer-heading">Okay, that’s enough website</h2>
             <CtaPillButton label="Let’s Talk" onClick={() => openContact('New project inquiry')} />
 
             <div className="footer-links-block">
-              <a href="/freelance-web-developer-bangalore" className="footer-link">Freelance web developer in Bangalore</a>
-              <a href={`https://wa.me/${PROFILE.phoneHref.replace(/\D/g, '')}`} className="footer-link">WhatsApp me</a>
+              <a
+                href="/freelance-web-developer-bangalore"
+                className="footer-link"
+                onClick={linkClick('/freelance-web-developer-bangalore')}
+              >
+                Freelance web developer in Bangalore
+              </a>
+              <a
+                href="/freelance-web-developer-india"
+                className="footer-link"
+                onClick={linkClick('/freelance-web-developer-india')}
+              >
+                Freelance web developer in India
+              </a>
+              <a href={`https://wa.me/${PROFILE.phoneHref.replace(/\D/g, '')}`} className="footer-link" target="_blank" rel="noopener noreferrer">
+                WhatsApp me
+              </a>
             </div>
             <div className="footer-links-block email">
               <div className="footer-link-header">Email me</div>
@@ -89,34 +107,40 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Right column: Main Menu + Socials top, Handmade + City bottom */}
           <div className="footer-top-right">
             <div className="footer-top-right-top">
-              <div className="footer-links-block">
+              <nav className="footer-links-block" aria-label="Footer main menu">
                 <div className="footer-link-header">Main Menu</div>
-                <button type="button" onClick={() => navigate('/work')} className="footer-link">
+                <a href="/work" onClick={linkClick('/work')} className="footer-link">
                   <WaveText text="Work" />
-                </button>
-                <button type="button" onClick={() => navigate('/services')} className="footer-link">
+                </a>
+                <a href="/services" onClick={linkClick('/services')} className="footer-link">
                   <WaveText text="Services" />
-                </button>
-                <button type="button" onClick={() => navigate('/blog')} className="footer-link">
+                </a>
+                <a href="/blog" onClick={linkClick('/blog')} className="footer-link">
                   <WaveText text="Blog" />
-                </button>
-                <button type="button" onClick={() => navigate('/about')} className="footer-link">
+                </a>
+                <a href="/about" onClick={linkClick('/about')} className="footer-link">
                   <WaveText text="About me" />
-                </button>
+                </a>
                 <a href={THEMES_URL} target="_blank" rel="noopener noreferrer" className="footer-link">
                   <WaveText text="Website Collections" />
                 </a>
-              </div>
+              </nav>
 
-              <div className="footer-links-block">
+              <nav className="footer-links-block" aria-label="Footer services">
                 <div className="footer-link-header">Services</div>
                 {SERVICES.map((s) => (
-                  <a key={s.id} href={`/services/${s.id}`} className="footer-link" onClick={(e) => { e.preventDefault(); navigate(`/services/${s.id}`); }}>{s.title}</a>
+                  <a
+                    key={s.id}
+                    href={`/services/${s.id}`}
+                    className="footer-link"
+                    onClick={linkClick(`/services/${s.id}`)}
+                  >
+                    {s.title}
+                  </a>
                 ))}
-              </div>
+              </nav>
 
               <div className="footer-links-block socials">
                 {PROFILE.socials.map((s) => (
@@ -124,7 +148,7 @@ export const Footer: React.FC = () => {
                     key={s.label}
                     href={s.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer me"
                     className="social-link"
                   >
                     <span className="footer-link">
@@ -153,7 +177,6 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom: copyright flush above giant stretched #ECEAE5 wordmark */}
         <div className="footer-btm">
           <div className="footer-rights-text">© Copyright 2026 - {PROFILE.name}</div>
           <div ref={logoWrapRef} className="footer-logo-wrap" aria-hidden="true">

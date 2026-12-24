@@ -163,8 +163,8 @@ export const ContactOverlay: React.FC = () => {
 
               <form className="contact-mini-form" onSubmit={handleSubmit}>
                 <div className="contact-mini-form__row">
-                  <input type="text" required placeholder="Your name" value={name} onChange={(e) => setName(e.target.value)} />
-                  <input type="email" required placeholder="Your email" value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <input type="text" required placeholder="Your name" aria-label="Your name" autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} />
+                  <input type="email" required placeholder="Your email" aria-label="Your email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
                 </div>
                 <div className="contact-mini-form__topics">
                   {['Web Development', 'Shopify Store', 'WordPress', 'UI/UX Design'].map((topic) => (
@@ -178,7 +178,7 @@ export const ContactOverlay: React.FC = () => {
                     </button>
                   ))}
                 </div>
-                <textarea rows={2} required placeholder="Project goals & timeline..." value={message} onChange={(e) => setMessage(e.target.value)} />
+                <textarea rows={2} required placeholder="Project goals & timeline..." aria-label="Project goals and timeline" value={message} onChange={(e) => setMessage(e.target.value)} />
                 <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} />
                 <button type="submit" className="contact-submit-btn" disabled={status === 'sending'}>
                   {status === 'sending' ? 'Sending…' : 'Send message'}

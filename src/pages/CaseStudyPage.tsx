@@ -18,7 +18,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ projectId }) => {
       <div className="subpage case-not-found">
         <div className="container">
           <h1 className="subpage-h1">Project not found</h1>
-          <CtaPillButton label="Back to work" onClick={() => navigate('/work')} />
+          <CtaPillButton href="/work" label="Back to work" onClick={() => navigate('/work')} />
         </div>
       </div>
     );
@@ -66,7 +66,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ projectId }) => {
                   <span /><span /><span />
                   <small>https://{project.domain}</small>
                 </div>
-                <img src={project.image} alt={`${project.title} screenshot`} />
+                <img src={project.image} alt={`${project.title} screenshot`} width={1024} height={640} fetchPriority="high" decoding="async" />
               </div>
             </div>
           ) : (
@@ -112,7 +112,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ projectId }) => {
               <div className="about-text">Keep Exploring</div>
               <h2 className="section-heading">MORE WORKS</h2>
             </div>
-            <CtaPillButton label="See all projects" onClick={() => navigate('/work')} />
+            <CtaPillButton href="/work" label="See all projects" onClick={() => navigate('/work')} />
           </div>
           <div className="projects-list projects-list--2">
             {related.map((rel) => <ProjectCard key={rel.id} project={rel} />)}

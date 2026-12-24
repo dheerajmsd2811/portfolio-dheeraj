@@ -283,10 +283,10 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
 
           <div className="hero-text">
             <h1 className="hero-heading">
-              <span className="hero-kw">Freelance web developer in Bangalore</span>
+              <span className="hero-kw">Freelance web developer in Bangalore</span>{' '}
               <span className="hero-line-mask">
                 <span className="hero-line-inner">{PROFILE.heroLine1}</span>
-              </span>
+              </span>{' '}
               <span className="hero-line-mask">
                 <span className="hero-line-inner">{PROFILE.heroLine2}</span>
               </span>
@@ -418,8 +418,8 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
         </div>
 
         <div className="projects-more">
-          <CtaPillButton label={`See all ${PROJECTS.length} projects`} onClick={() => navigate('/work')} />
-          <CtaPillButton label="Website Collections" href={THEMES_URL} />
+          <CtaPillButton href="/work" label={`See all ${PROJECTS.length} projects`} onClick={() => navigate('/work')} />
+          <CtaPillButton label="Website Collections" href={THEMES_URL} external />
         </div>
       </section>
 
@@ -429,7 +429,7 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
           <div className="services-header">
             <div className="about-text">My Services</div>
             <h2 className="section-heading">
-              <span className="block">THIS IS</span>
+              <span className="block">THIS IS</span>{' '}
               <span className="block">MY THING</span>
             </h2>
           </div>
@@ -447,12 +447,18 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
             <div className="services-layers">
               {SERVICES.map((service, idx) => {
                 const posClasses = ['one', 'two', 'three', 'four', 'five', 'six'];
+                const serviceHref = `/services/${service.id}`;
                 return (
-                  <button
+                  <a
                     key={service.id}
-                    type="button"
+                    href={serviceHref}
                     className={`service-block ${posClasses[idx] || ''}`}
-                    onClick={() => navigate(`/services/${service.id}`)}
+                    onClick={(e) => {
+                      if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        navigate(serviceHref);
+                      }
+                    }}
                     aria-label={`Explore ${service.title} service`}
                   >
                     <span className="service-text">{service.leftWord}</span>
@@ -462,14 +468,14 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
                     <div className="service-block-para-wrapper">
                       <p className="service-block-para">{service.pillNote}</p>
                     </div>
-                  </button>
+                  </a>
                 );
               })}
             </div>
           </div>
 
           <div className="services-cta-center">
-            <CtaPillButton label="Explore all services" onClick={() => navigate('/services')} />
+            <CtaPillButton href="/services" label="Explore all services" onClick={() => navigate('/services')} />
           </div>
         </div>
       </section>
@@ -576,8 +582,8 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
             <div>
               <div className="about-text">Frequently Asked Questions</div>
               <h2 className="section-heading faq-heading">
-                <span className="block">THINGS</span>
-                <span className="block">YOU MIGHT</span>
+                <span className="block">THINGS</span>{' '}
+                <span className="block">YOU MIGHT</span>{' '}
                 <span className="block">ASK</span>
               </h2>
             </div>
@@ -607,13 +613,18 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
                         <div className="answer-block">
                           <p className="faq-answer">{faq.answer}</p>
                           {faq.actionLabel && faq.actionRoute && (
-                            <button
-                              type="button"
+                            <a
+                              href={faq.actionRoute}
                               className="faq-action-link"
-                              onClick={() => navigate(faq.actionRoute!)}
+                              onClick={(e) => {
+                                if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                                  e.preventDefault();
+                                  navigate(faq.actionRoute!);
+                                }
+                              }}
                             >
                               {faq.actionLabel} ↗
-                            </button>
+                            </a>
                           )}
                         </div>
                         <div className="faq-logo" aria-hidden="true">DK</div>

@@ -28,8 +28,8 @@ export const WorkPage: React.FC = () => {
         <div className="container">
           <div className="about-text">Full Archive · {PROJECTS.length} Live Builds</div>
           <h1 className="subpage-h1">
-            <span className="hero-kw">Web design portfolio from Bangalore</span>
-            <span className="block">ALL THE</span>
+            <span className="hero-kw">Web design portfolio from Bangalore</span>{' '}
+            <span className="block">ALL THE</span>{' '}
             <span className="block subpage-h1--orange">GOOD STUFF</span>
           </h1>
           <p className="subpage-lead">
@@ -37,7 +37,7 @@ export const WorkPage: React.FC = () => {
           </p>
 
           <div className="work-collections">
-            <CtaPillButton label="Website Collections" href={THEMES_URL} />
+            <CtaPillButton label="Website Collections" href={THEMES_URL} external />
           </div>
 
           <div className="filter-bar">

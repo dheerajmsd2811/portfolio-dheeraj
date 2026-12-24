@@ -62,12 +62,17 @@ export const ArrowCircle: React.FC<{ className?: string; bg?: string; fg?: strin
   </span>
 );
 
+function shouldHandleInternalClick(e: React.MouseEvent<HTMLElement>): boolean {
+  return e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+}
+
 /**
- * Exact two26.studio white nav pill with `.stroke-fill` orange 7-loop zigzag
- * marker draw animation on hover!
+ * White nav pill with `.stroke-fill` orange 7-loop zigzag marker draw animation.
+ * Renders a real `<a href>` when `href` is supplied so crawlers and users get native links.
  */
 interface StrokeNavPillProps {
   href?: string;
+  external?: boolean;
   label: string;
   active?: boolean;
   onClick?: () => void;
@@ -85,9 +90,8 @@ export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
   icon,
   className = '',
   href,
+  external = false,
 }) => {
-  const Tag: any = href ? 'a' : 'button';
-  const linkProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button' };
   const pathRef = useRef<SVGPathElement>(null);
 
   const onEnter = () => {
@@ -118,14 +122,8 @@ export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
     });
   };
 
-  return (
-    <Tag
-      {...linkProps}
-      className={`navbar-link-btn ${active ? 'is-active' : ''} ${className}`}
-      onClick={onClick}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-    >
+  const inner = (
+    <>
       <span className="stroke-fill" aria-hidden="true">
         <svg viewBox="0 0 75 36" preserveAspectRatio="none" className="stroke-fill-code">
           <path
@@ -143,38 +141,94 @@ export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
         {icon}
         <span className="navlink-text">{label}</span>
       </span>
-    </Tag>
+    </>
+  );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        className={`navbar-link-btn ${active ? 'is-active' : ''} ${className}`}
+        aria-current={active ? 'page' : undefined}
+        onClick={(e) => {
+          if (!external && onClick && shouldHandleInternalClick(e)) {
+            e.preventDefault();
+            onClick();
+          }
+        }}
+        onMouseEnter={onEnter}
+        onMouseLeave={onLeave}
+      >
+        {inner}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      className={`navbar-link-btn ${active ? 'is-active' : ''} ${className}`}
+      onClick={onClick}
+      onMouseEnter={onEnter}
+      onMouseLeave={onLeave}
+    >
+      {inner}
+    </button>
   );
 };
 
 /**
- * Exact two26.studio `Let's Talk` black pill button with expanding radial
- * `#FF5400` `.cta-btn-fill-hover` circle flood + subtle text/arrow nudge!
+ * `Let's Talk` black pill button with expanding radial `#FF5400` hover flood.
+ * Renders a real `<a href>` when `href` is supplied.
  */
 export const CtaPillButton: React.FC<{
   label: string;
   onClick?: () => void;
   href?: string;
+  external?: boolean;
   className?: string;
-}> = ({ label, onClick, href, className = '' }) => {
-  const Tag: any = href ? 'a' : 'button';
-  const linkProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : { type: 'button' };
+}> = ({ label, onClick, href, external = false, className = '' }) => {
+  const inner = (
+    <>
+      <span className="cta-btn-fill-hover" aria-hidden="true" />
+      <span className="cta-text">{label}</span>
+      <span className="cta-btn-arrow" aria-hidden="true">
+        <svg viewBox="0 0 12 12" fill="none" className="svg-arrow-cta">
+          <path
+            d="M2.5 9.5L9.5 2.5M9.5 2.5H3.5M9.5 2.5V8.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        className={`cta-btn ${className}`}
+        onClick={(e) => {
+          if (!external && onClick && shouldHandleInternalClick(e)) {
+            e.preventDefault();
+            onClick();
+          }
+        }}
+      >
+        {inner}
+      </a>
+    );
+  }
+
   return (
-  <Tag {...linkProps} className={`cta-btn ${className}`} onClick={onClick}>
-    <span className="cta-btn-fill-hover" aria-hidden="true" />
-    <span className="cta-text">{label}</span>
-    <span className="cta-btn-arrow" aria-hidden="true">
-      <svg viewBox="0 0 12 12" fill="none" className="svg-arrow-cta">
-        <path
-          d="M2.5 9.5L9.5 2.5M9.5 2.5H3.5M9.5 2.5V8.5"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  </Tag>
+    <button type="button" className={`cta-btn ${className}`} onClick={onClick}>
+      {inner}
+    </button>
   );
 };
 

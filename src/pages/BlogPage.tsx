@@ -26,8 +26,8 @@ export const BlogPage: React.FC = () => {
         <div className="container">
           <div className="about-text">Journal · {BLOG_POSTS.length} Articles</div>
           <h1 className="subpage-h1">
-            <span className="hero-kw">Website and SEO advice for Bangalore businesses</span>
-            <span className="block">NOTES, GUIDES</span>
+            <span className="hero-kw">Website and SEO advice for Bangalore businesses</span>{' '}
+            <span className="block">NOTES, GUIDES</span>{' '}
             <span className="block subpage-h1--orange">&amp; NERDY THINGS</span>
           </h1>
           <p className="subpage-lead">
@@ -54,36 +54,48 @@ export const BlogPage: React.FC = () => {
       <section className="blog-grid-section">
         <div className="container">
           <div className="blog-grid">
-            {filtered.map((post, idx) => (
-              <article
-                key={post.slug}
-                className={`blog-card ${idx === 0 && selectedCat === 'All' ? 'blog-card--featured' : ''}`}
-                onClick={() => navigate(`/blog/${post.slug}`)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    navigate(`/blog/${post.slug}`);
-                  }
-                }}
-                role="link"
-                tabIndex={0}
-              >
-                <div className="blog-card__img-wrap">
-                  <img src={post.coverImage} alt={post.title} loading="lazy" />
-                  <span className="blog-card__badge">{post.category}</span>
-                </div>
-                <div className="blog-card__body">
-                  <div className="blog-card__meta">
-                    <span>{post.date}</span>
-                    <span>•</span>
-                    <span>{post.readingTime}</span>
-                  </div>
-                  <h2 className="blog-card__title">{post.title}</h2>
-                  <p className="blog-card__excerpt">{post.excerpt}</p>
-                  <span className="blog-card__read">Read article ↗</span>
-                </div>
-              </article>
-            ))}
+            {filtered.map((post, idx) => {
+              const href = `/blog/${post.slug}`;
+              return (
+                <article
+                  key={post.slug}
+                  className={`blog-card-wrap ${idx === 0 && selectedCat === 'All' ? 'blog-card--featured-wrap' : ''}`}
+                >
+                  <a
+                    href={href}
+                    className={`blog-card ${idx === 0 && selectedCat === 'All' ? 'blog-card--featured' : ''}`}
+                    onClick={(e) => {
+                      if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        navigate(href);
+                      }
+                    }}
+                  >
+                    <div className="blog-card__img-wrap">
+                      <img
+                        src={post.coverImage}
+                        alt={post.title}
+                        width={1200}
+                        height={630}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                      <span className="blog-card__badge">{post.category}</span>
+                    </div>
+                    <div className="blog-card__body">
+                      <div className="blog-card__meta">
+                        <time dateTime={post.date}>{post.date}</time>
+                        <span>•</span>
+                        <span>{post.readingTime}</span>
+                      </div>
+                      <h2 className="blog-card__title">{post.title}</h2>
+                      <p className="blog-card__excerpt">{post.excerpt}</p>
+                      <span className="blog-card__read">Read article ↗</span>
+                    </div>
+                  </a>
+                </article>
+              );
+            })}
           </div>
 
           <div className="projects-end">
