@@ -34,8 +34,6 @@ const EXACT_HERO_MARQUEE_CURVE =
 const CLEAN_SERVICES_PATH =
   'M 1340 24 C 1340 220, 280 180, 280 390 C 280 600, 1320 560, 1320 770 C 1320 980, 280 940, 280 1150 C 280 1360, 1320 1320, 1320 1530 C 1320 1740, 320 1710, 240 1980';
 
-const STACK_ANGLES = [0, 6.8, -5.5, 8.2, -8.5];
-
 export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
   const { navigate, openContact } = useRouter();
   const pageRef = useRef<HTMLDivElement>(null);
@@ -44,48 +42,10 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
   const marqueeOrangeRef = useRef<SVGPathElement>(null);
   const marqueeTextRef = useRef<SVGTextElement>(null);
   const servicePathRef = useRef<SVGPathElement>(null);
-  const testimonialsPinRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const cursorRef = useRef<HTMLDivElement>(null);
 
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0].id);
-  const [cursorDir, setCursorDir] = useState<'up' | 'down'>('down');
-  const [cursorVisible, setCursorVisible] = useState(false);
 
   const aboutWords = PROFILE.aboutStatement.split(' ');
-
-  // Smooth cursor follower inside Testimonials stage
-  const handleStageMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const el = stageRef.current;
-    const cursor = cursorRef.current;
-    if (!el || !cursor) return;
-    const rect = el.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    setCursorVisible(true);
-    setCursorDir(y < rect.height * 0.5 ? 'up' : 'down');
-    gsap.to(cursor, {
-      x,
-      y,
-      duration: 0.22,
-      ease: 'power2.out',
-      overwrite: 'auto',
-    });
-  };
-
-  const handleStageClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if ((e.target as HTMLElement).closest('.side-bar')) return;
-    const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const isTopHalf = e.clientY - rect.top < rect.height * 0.5;
-    setActiveTestimonial((prev) =>
-      isTopHalf
-        ? (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length
-        : (prev + 1) % TESTIMONIALS.length
-    );
-  };
 
   useEffect(() => {
     const root = pageRef.current;
@@ -238,25 +198,20 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
         });
       });
 
-      // 5. Testimonials pinned scroll deck
-      // Phones show a swipe row, so pinning there would only add blank scroll.
-      if (testimonialsPinRef.current && window.matchMedia('(min-width: 768px)').matches) {
-        ScrollTrigger.create({
-          trigger: testimonialsPinRef.current,
-          start: 'top top',
-          end: `+=${TESTIMONIALS.length * 420}`,
-          pin: true,
-          anticipatePin: 1,
-          scrub: true,
-          onUpdate: (self) => {
-            const idx = Math.min(
-              TESTIMONIALS.length - 1,
-              Math.floor(self.progress * TESTIMONIALS.length)
-            );
-            setActiveTestimonial(idx);
-          },
-        });
-      }
+      // 5. Testimonials editorial grid reveal
+      gsap.from('.t-card', {
+        y: 28,
+        opacity: 0,
+        duration: 0.68,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.t-grid',
+          start: 'top 86%',
+          once: true,
+        },
+      });
     }, root);
 
     const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 280);
@@ -480,95 +435,50 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
         </div>
       </section>
 
-      {/* ==================== 6. TESTIMONIALS (CURSOR UP/DOWN ARROWS) ==================== */}
+      {/* ==================== 6. TESTIMONIALS (EDITORIAL 3-COLUMN GRID) ==================== */}
       <section className="section-testimonials" id="testimonials">
-        <div className="testimonials-section-head">
-          <div className="about-text">TESTIMONIALS</div>
-          <h2 className="section-heading">APPARENTLY, THEY LIKE ME</h2>
-        </div>
-
-        <div ref={testimonialsPinRef} className="section-testimonials-body">
-          <div
-            ref={stageRef}
-            className="testimonials-body-bg"
-            onMouseMove={handleStageMouseMove}
-            onMouseEnter={() => setCursorVisible(true)}
-            onMouseLeave={() => setCursorVisible(false)}
-            onClick={handleStageClick}
-            role="region"
-            aria-label="Testimonials — click top half for previous, bottom half for next"
-          >
-            {/* Floating cursor-aware direction arrow (top = ↑ back, bottom = ↓ next) */}
-            <div
-              ref={cursorRef}
-              className={`nav-arrow ${cursorVisible ? 'is-visible' : ''} ${cursorDir === 'up' ? 'is-up' : 'is-down'}`}
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 24 24" fill="none" className="nav-arrow-svg">
-                <path
-                  d="M12 5V19M12 19L6 13M12 19L18 13"
-                  stroke="#FDF8F5"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+        <div className="t-wrap">
+          <div className="t-head">
+            <div>
+              <div className="about-text">TESTIMONIALS</div>
+              <h2 className="section-heading">APPARENTLY, THEY LIKE ME</h2>
             </div>
+            <span className="t-count" aria-hidden="true">
+              {String(TESTIMONIALS.length).padStart(2, '0')} · Clients &amp; Collaborators
+            </span>
+          </div>
 
-            <div className="testimonial-list">
-              {TESTIMONIALS.map((item, idx) => {
-                const offset = idx - activeTestimonial;
-                const isPast = offset < 0;
-                const stackIdx = Math.max(0, offset);
-                const rot = isPast ? -8 : STACK_ANGLES[stackIdx] ?? 0;
-                const yMove = isPast ? -125 : 0;
-                const zIndex = TESTIMONIALS.length - idx;
+          <div className="t-grid">
+            {TESTIMONIALS.map((item, idx) => (
+              <article
+                key={item.id}
+                className={`t-card ${idx === 1 ? 't-card--dark' : ''}`}
+              >
+                <div className="t-card__top">
+                  <span className="t-card__mark" aria-hidden="true">&ldquo;</span>
+                  <span className="t-card__idx" aria-hidden="true">{item.index}</span>
+                </div>
 
-                return (
-                  <article
-                    key={item.id}
-                    className={`testimonial-item ${idx === activeTestimonial ? 'is-active' : ''}`}
-                    style={{
-                      transform: `translateY(${yMove}%) rotate(${rot}deg)`,
-                      opacity: isPast ? 0 : 1,
-                      zIndex,
-                    }}
+                <h3 className="t-card__headline">{item.headline}</h3>
+                <blockquote className="t-card__quote">{item.quote}</blockquote>
+
+                <footer className="t-card__author">
+                  <div
+                    className="t-card__avatar"
+                    style={{ backgroundColor: idx === 1 ? '#FF5400' : item.avatarBg }}
+                    aria-hidden="true"
                   >
-                    <div className="testimonial-card">
-                      <div className="testimonial-card-left">
-                        <h3 className="testimonial-heading">{item.headline}</h3>
-                        <div className="testimonial-pfp">
-                          <div className="testimonial-img-wrap" style={{ backgroundColor: item.avatarBg }} aria-hidden="true">
-                            {item.initials}
-                          </div>
-                          <div>
-                            <div className="testimonial-pfp-name">{item.author}</div>
-                            <div className="testimonial-pfp-designation">
-                              {item.role}, {item.company}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                      <p className="testimonial-card-para">{item.quote}</p>
+                    {item.initials}
+                  </div>
+                  <div className="t-card__meta">
+                    <div className="t-card__name">{item.author}</div>
+                    <div className="t-card__role">
+                      {item.role}, {item.company}
                     </div>
-                  </article>
-                );
-              })}
-            </div>
-
-            <div className="side-bar" role="tablist" aria-label="Testimonials navigation">
-              {TESTIMONIALS.map((t, idx) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeTestimonial}
-                  aria-label={`Show testimonial from ${t.author}`}
-                  className={`sidebar-tick ${idx === activeTestimonial ? 'is-active' : ''}`}
-                  onClick={() => setActiveTestimonial(idx)}
-                />
-              ))}
-            </div>
+                  </div>
+                </footer>
+              </article>
+            ))}
           </div>
         </div>
       </section>
