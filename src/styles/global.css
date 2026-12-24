@@ -1198,13 +1198,17 @@ a:hover .wave-char, button:hover .wave-char { transform: translateY(-0.18em); }
 .footer-link, .footer-link-header { font-size: max(.95rem, 1em); }
 /* Services submenu */
 .nav-sub { position: relative; }
-.nav-sub__menu { position: absolute; top: 100%; left: 0; min-width: 15rem; display: grid; padding: .5rem; background: #fff; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.14); visibility: hidden; opacity: 0; transition: opacity .15s; }
-.nav-sub:hover .nav-sub__menu, .nav-sub:focus-within .nav-sub__menu { visibility: visible; opacity: 1; }
-.nav-sub__menu a { padding: .6rem .8rem; border-radius: 8px; color: var(--brand-black); text-decoration: none; font-size: .95rem; }
-.nav-sub__menu a:hover, .nav-sub__menu a:focus-visible { background: var(--brand-hero-blush); }
-.ham-navbar { overflow-y: auto; }
-.ham-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .9rem; padding: 0 1rem; }
-.ham-sub button { background: none; border: 0; padding: .5rem 0; font: inherit; font-size: 1rem; color: var(--brand-black); }
+.nav-sub__caret { order: 2; transition: transform 0.2s var(--ease-spring); opacity: 0.72; }
+.nav-sub:hover .nav-sub__caret, .nav-sub:focus-within .nav-sub__caret { transform: rotate(180deg); opacity: 1; }
+.nav-sub__menu-wrap { position: absolute; top: 100%; left: 0; padding-top: 0.55rem; visibility: hidden; opacity: 0; transform: translateY(-4px); transition: opacity 0.16s ease, transform 0.2s var(--ease-spring), visibility 0.16s ease; }
+.nav-sub:hover .nav-sub__menu-wrap, .nav-sub:focus-within .nav-sub__menu-wrap { visibility: visible; opacity: 1; transform: translateY(0); }
+.nav-sub__menu { min-width: 15.5rem; display: grid; gap: 0.15rem; padding: 0.5rem; background: #fff; border: 1px solid rgba(0, 0, 0, 0.08); border-radius: 16px; box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.18); }
+.nav-sub__menu a { padding: 0.62rem 0.9rem; border-radius: 10px; color: var(--brand-black); text-decoration: none; font-size: 0.94rem; font-weight: 500; transition: background-color 0.15s ease, color 0.15s ease; }
+.nav-sub__menu a:hover, .nav-sub__menu a:focus-visible { background: var(--brand-hero-blush); color: var(--brand-primary); }
+.ham-navbar { overflow-y: auto; background-color: var(--brand-hero-blush); backdrop-filter: none; }
+.ham-sub { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; padding: 0.2rem 0 0.75rem 1.1rem; border-left: 2px solid rgba(255, 84, 0, 0.35); margin: 0.1rem 0 0.45rem 0.25rem; }
+.ham-sub a, .ham-sub button { background: none; border: 0; padding: 0.32rem 0; font-family: var(--font-secondary); font-size: 1.05rem; font-weight: 500; line-height: 1.3; color: rgba(0, 0, 0, 0.78); text-decoration: none; text-align: left; transition: color 0.15s ease; }
+.ham-sub a:hover, .ham-sub button:hover { color: var(--brand-primary); }
 /* Project grid */
 .projects-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 1.75rem; width: min(100% - 2.5rem, 82rem); margin-inline: auto; }
 .project-card-img-wrapper { height: auto; aspect-ratio: 4 / 3; }
@@ -1247,12 +1251,14 @@ a:hover .wave-char, button:hover .wave-char { transform: translateY(-0.18em); }
 .skill-logo { display: inline-flex; flex: none; align-items: center; gap: .75rem; margin: .5rem .6rem; padding: .85rem 1.5rem; background: #fff; color: #141414; border-radius: 100px; font-size: 1.125rem; font-weight: 600; white-space: nowrap; }
 .skill-logo svg, .skill-logo b { width: 2rem; height: 2rem; flex: none; }
 .skill-logo b { display: grid; place-items: center; border-radius: 8px; background: #141414; color: #fff; font-size: .7rem; }
-/* Readable header and buttons */
-.navbar-link-btn, .nav-sub__menu a { font-size: max(1.0625rem, 1em); }
+/* Readable header and buttons (single balanced pill padding so DHEERAJ stays centered) */
+.navbar-link-btn { padding: 0; height: 2.45rem; font-size: 0.94rem; }
 .navlink-text { font-size: inherit; }
-.navlink-inner { padding: .8rem 1.35rem; }
-.navbar-logo { width: max(10.5rem, 10em); }
+.navlink-inner { padding: 0 1.05rem; height: 100%; gap: 0.32rem; }
+.nav-sub__menu a { font-size: 0.94rem; }
+.navbar-logo { width: clamp(8.5rem, 11vw, 10.5rem); }
 @media (max-width: 991px) { .navbar-logo { width: 8.5rem; } }
+.header.is-scrolled.is-over-footer { background: transparent; }
 
 /* Button proportions: the arrow circle sits evenly inside the pill */
 .cta-btn { font-size: max(1rem, 1em); gap: .75em; padding: .3em .3em .3em 1.35em; }
@@ -1275,7 +1281,7 @@ a:hover .wave-char, button:hover .wave-char { transform: translateY(-0.18em); }
 .contact-submit-btn { font-size: 1rem; }
 .navbar-right { gap: 0.42em; }
 .projects-more { flex-wrap: wrap; gap: 0.75rem; }
-@media (max-width: 1199px) { .cta-btn--collections { display: none; } }
+@media (max-width: 1149px) { .cta-btn--collections { display: none; } }
 a.cta-btn, a.navbar-link-btn, a.ham-link { text-decoration: none; }
 a.ham-link { display: block; }
 .work-collections { display: flex; justify-content: flex-start; margin-block: 1.5rem; }

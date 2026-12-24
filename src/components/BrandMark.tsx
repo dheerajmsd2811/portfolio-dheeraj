@@ -81,7 +81,7 @@ interface StrokeNavPillProps {
 }
 
 const MARKER_ZIGZAG_D =
-  'M -6 8 L 12 34 L 24 4 L 38 34 L 50 4 L 64 34 L 82 4';
+  'M -14 48 L 8 -12 L 24 48 L 40 -12 L 56 48 L 72 -12 L 90 48';
 
 export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
   label,
@@ -99,7 +99,7 @@ export const StrokeNavPill: React.FC<StrokeNavPillProps> = ({
     if (!p) return;
     const len = p.getTotalLength();
     gsap.killTweensOf(p);
-    gsap.set(p, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 24 });
+    gsap.set(p, { strokeDasharray: len, strokeDashoffset: len, strokeWidth: 34 });
     gsap.to(p, {
       strokeDashoffset: 0,
       duration: 0.42,
