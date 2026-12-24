@@ -126,13 +126,49 @@ const breadcrumbSchema = (items) => ({
   })),
 });
 
+const PRERENDER_CSS = `<style id="pr-css">
+html,body{margin:0;padding:0}
+.pr-shell{margin:0;min-height:100svh;background:#f8eee8;color:#000;font-family:"Switzer","Instrument Sans",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.pr-header{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:20px 18px 16px;background:#fae3e2}
+.pr-nav{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+.pr-nav a{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:100px;background:#fdf8f5;color:#000;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.pr-brand{font-family:"Barlow Condensed",Arial,sans-serif;font-weight:800;font-size:40px;line-height:1;letter-spacing:-.025em;color:#ff5400;text-decoration:none;text-align:center}
+.pr-cta-wrap{display:flex;justify-content:flex-end}
+.pr-cta{display:inline-flex;align-items:center;height:40px;padding:0 20px;border-radius:100px;background:#000;color:#fdf8f5;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+.pr-hero{min-height:calc(100svh - 76px);padding:56px 20px 64px;background:linear-gradient(180deg,#fae3e2 73%,#f8eee8 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;box-sizing:border-box}
+.pr-hero--sub{min-height:auto;padding:48px 20px 56px}
+.pr-kw{display:block;font-family:"Switzer","Instrument Sans",Arial,sans-serif;font-size:clamp(16px,1.5vw,21px);font-weight:600;line-height:1.4;letter-spacing:0;text-transform:none;color:#000;margin:0 0 12px}
+.pr-h1{margin:0;max-width:1100px;font-family:"Barlow Condensed",Arial,sans-serif;font-size:clamp(54px,9vw,128px);font-weight:800;line-height:.84;letter-spacing:-.02em;text-transform:uppercase;color:#ff5400}
+.pr-h1--sub{font-size:clamp(42px,6.5vw,84px);line-height:.92}
+.pr-lead{max-width:680px;margin:24px auto 0;font-size:18px;line-height:1.55;color:#141414}
+.pr-body{max-width:960px;margin:0 auto;padding:48px 20px 64px;line-height:1.65;font-size:17px}
+.pr-body h2{font-family:"Barlow Condensed",Arial,sans-serif;font-size:clamp(30px,4vw,46px);font-weight:800;line-height:.95;text-transform:uppercase;color:#000;margin:40px 0 14px}
+.pr-body h3{font-size:20px;margin:24px 0 8px}
+.pr-body ul,.pr-body ol{padding-left:20px;margin:12px 0 20px}
+.pr-body li{margin:8px 0}
+.pr-body a{color:#ff5400;font-weight:600;text-decoration:none}
+.pr-body blockquote{margin:16px 0;padding:16px 20px;background:#fdf8f5;border-left:4px solid #ff5400;border-radius:10px}
+.pr-body pre{overflow:auto;padding:16px;border-radius:12px;background:#141414;color:#fdf8f5}
+.pr-footer{padding:36px 20px 28px;background:#ff5400;color:#fdf8f5;text-align:center}
+.pr-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin-bottom:14px}
+.pr-footer a{color:#fdf8f5;text-decoration:none;font-size:14px;font-weight:500}
+.pr-footer p{margin:0;font-size:13px;opacity:.92}
+@media (max-width:991px){.pr-header{grid-template-columns:1fr auto}.pr-nav,.pr-cta-wrap{display:none}.pr-brand{text-align:left;font-size:32px}.pr-hero{padding-top:40px}}
+</style>`;
+
 const renderNav = () =>
-  `<header><nav aria-label="Primary"><a href="/">Home</a> <a href="/work">Work</a> <a href="/services">Services</a> <a href="/blog">Blog</a> <a href="/about">About me</a> <a href="/freelance-web-developer-bangalore">Bangalore</a> <a href="/freelance-web-developer-india">India</a></nav></header>`;
+  `<header class="pr-header"><nav class="pr-nav" aria-label="Primary"><a href="/work">Work</a><a href="/services">Services</a><a href="/blog">Blog</a><a href="/about">About me</a></nav><a href="/" class="pr-brand" aria-label="Dheeraj Kumar — Home">DHEERAJ</a><div class="pr-cta-wrap"><a href="/freelance-web-developer-bangalore" class="pr-cta">Hire Me</a></div></header>`;
 
 const renderFooter = () =>
-  `<footer><nav aria-label="Footer"><a href="/freelance-web-developer-bangalore">Freelance web developer in Bangalore</a> <a href="/freelance-web-developer-india">Freelance web developer in India</a> ${s.SERVICES.map((svc) => `<a href="/services/${svc.id}">${esc(svc.title)}</a>`).join(' ')} ${p.PROFILE.socials.map((item) => `<a href="${esc(item.url)}">${esc(item.label)}</a>`).join(' ')}</nav><p>&copy; 2026 ${esc(p.PROFILE.name)} · Bengaluru, India</p></footer>`;
+  `<footer class="pr-footer"><nav aria-label="Footer"><a href="/">Home</a><a href="/work">Work</a><a href="/services">Services</a><a href="/blog">Blog</a><a href="/about">About me</a><a href="/freelance-web-developer-bangalore">Freelance web developer in Bangalore</a><a href="/freelance-web-developer-india">Freelance web developer in India</a>${s.SERVICES.map((svc) => `<a href="/services/${svc.id}">${esc(svc.title)}</a>`).join('')}${p.PROFILE.socials.map((item) => `<a href="${esc(item.url)}">${esc(item.label)}</a>`).join('')}</nav><p>&copy; 2026 ${esc(p.PROFILE.name)} · Bengaluru, India</p></footer>`;
 
-const wrapShell = (mainHtml) => `${renderNav()}<main>${mainHtml}</main>${renderFooter()}`;
+const wrapShell = (mainHtml) => `<div class="pr-shell">${renderNav()}<main>${mainHtml}</main>${renderFooter()}</div>`;
+
+const wrapSubpage = (eyebrow, h1, lead, bodyHtml) =>
+  wrapShell(
+    `<section class="pr-hero pr-hero--sub"><span class="pr-kw">${esc(eyebrow)}</span><h1 class="pr-h1 pr-h1--sub">${esc(h1)}</h1>${lead ? `<p class="pr-lead">${esc(lead)}</p>` : ''}</section>` +
+      `<div class="pr-body">${bodyHtml}</div>`
+  );
 
 const pages = [
   {
@@ -157,8 +193,9 @@ const pages = [
       ],
     },
     html: wrapShell(
-      `<h1>Freelance web developer in Bangalore — ${esc(p.PROFILE.heroLine1)} ${esc(p.PROFILE.heroLine2)}</h1>` +
-        `<p>${esc(seo.HOME_DESC)}</p>` +
+      `<section class="pr-hero"><h1 class="pr-h1"><span class="pr-kw">Freelance web developer in Bangalore</span>${esc(p.PROFILE.heroLine1)}<br />${esc(p.PROFILE.heroLine2)}</h1>` +
+        `<p class="pr-lead">${esc(seo.HOME_DESC)}</p></section>` +
+        `<div class="pr-body">` +
         `<p>${esc(p.PROFILE.aboutStatement)}</p>` +
         `<section><h2>Selected Works</h2><ul>${p.PROJECTS.filter((x) => x.featured)
           .slice(0, 3)
@@ -166,7 +203,8 @@ const pages = [
           .join('')}</ul><p><a href="/work">See all ${p.PROJECTS.length} projects</a></p></section>` +
         `<section><h2>Services</h2><ul>${s.SERVICES.map((svc) => `<li><a href="/services/${svc.id}">${esc(svc.title)}</a> — ${esc(svc.summary)}</li>`).join('')}</ul><p><a href="/services">Explore all services</a></p></section>` +
         `<section><h2>Testimonials</h2>${p.TESTIMONIALS.map((t) => `<blockquote><p>${esc(t.quote)}</p><cite>${esc(t.author)}, ${esc(t.role)}, ${esc(t.company)}</cite></blockquote>`).join('')}</section>` +
-        `<section><h2>Frequently Asked Questions</h2>${p.FAQS.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}</section>`
+        `<section><h2>Frequently Asked Questions</h2>${p.FAQS.map((f) => `<h3>${esc(f.question)}</h3><p>${esc(f.answer)}</p>`).join('')}</section>` +
+        `</div>`
     ),
   },
   {
@@ -181,10 +219,11 @@ const pages = [
         breadcrumbSchema([['Home', '/'], ['Work', '/work']]),
       ],
     },
-    html: wrapShell(
-      `<h1>Web design portfolio from Bangalore — ALL THE GOOD STUFF</h1>` +
-        `<p>${esc(seo.PAGE_META['/work'][1])}</p>` +
-        `<ul>${p.PROJECTS.map((x) => `<li><a href="/work/${x.id}">${esc(x.title)}</a> (${esc(x.shortCategory)}, ${esc(x.region)}) — ${esc(x.summary)}</li>`).join('')}</ul>`
+    html: wrapSubpage(
+      'Web design portfolio from Bangalore',
+      'ALL THE GOOD STUFF',
+      seo.PAGE_META['/work'][1],
+      `<ul>${p.PROJECTS.map((x) => `<li><a href="/work/${x.id}">${esc(x.title)}</a> (${esc(x.shortCategory)}, ${esc(x.region)}) — ${esc(x.summary)}</li>`).join('')}</ul>`
     ),
   },
   {
@@ -199,10 +238,11 @@ const pages = [
         breadcrumbSchema([['Home', '/'], ['Services', '/services']]),
       ],
     },
-    html: wrapShell(
-      `<h1>Website development services in Bangalore — THIS IS MY THING</h1>` +
-        `<p>${esc(seo.PAGE_META['/services'][1])}</p>` +
-        `<ul>${s.SERVICES.map((svc) => `<li><a href="/services/${svc.id}">${esc(svc.title)}</a> — ${esc(svc.lead)}</li>`).join('')}</ul>`
+    html: wrapSubpage(
+      'Website development services in Bangalore',
+      'THIS IS MY THING',
+      seo.PAGE_META['/services'][1],
+      `<ul>${s.SERVICES.map((svc) => `<li><a href="/services/${svc.id}">${esc(svc.title)}</a> — ${esc(svc.lead)}</li>`).join('')}</ul>`
     ),
   },
   {
@@ -217,10 +257,11 @@ const pages = [
         breadcrumbSchema([['Home', '/'], ['Blog', '/blog']]),
       ],
     },
-    html: wrapShell(
-      `<h1>Website and SEO advice for Bangalore businesses — NOTES, GUIDES &amp; NERDY THINGS</h1>` +
-        `<p>${esc(seo.PAGE_META['/blog'][1])}</p>` +
-        `<ul>${b.BLOG_POSTS.map((post) => `<li><a href="/blog/${post.slug}">${esc(post.title)}</a> — ${esc(post.excerpt)}</li>`).join('')}</ul>`
+    html: wrapSubpage(
+      'Website and SEO advice for Bangalore businesses',
+      'NOTES, GUIDES & NERDY THINGS',
+      seo.PAGE_META['/blog'][1],
+      `<ul>${b.BLOG_POSTS.map((post) => `<li><a href="/blog/${post.slug}">${esc(post.title)}</a> — ${esc(post.excerpt)}</li>`).join('')}</ul>`
     ),
   },
   {
@@ -236,10 +277,11 @@ const pages = [
         breadcrumbSchema([['Home', '/'], ['About', '/about']]),
       ],
     },
-    html: wrapShell(
-      `<h1>Freelance web developer and UI/UX designer in Bangalore — DESIGNER EYE. BUILDER HANDS.</h1>` +
-        `<p>${esc(p.PROFILE.aboutLead)}</p>` +
-        p.PROFILE.aboutParagraphs.map((para) => `<p>${esc(para)}</p>`).join('') +
+    html: wrapSubpage(
+      'Freelance web developer and UI/UX designer in Bangalore',
+      'DESIGNER EYE. BUILDER HANDS.',
+      p.PROFILE.aboutLead,
+      p.PROFILE.aboutParagraphs.map((para) => `<p>${esc(para)}</p>`).join('') +
         `<h2>Experience</h2><ul>${p.EXPERIENCE.map((e) => `<li><strong>${esc(e.role)}</strong>, ${esc(e.company)} (${esc(e.period)}) — ${esc(e.summary)}</li>`).join('')}</ul>` +
         `<p><a href="/work">See selected work</a> · <a href="/services">Explore services</a></p>`
     ),
@@ -268,12 +310,14 @@ for (const [id, l] of Object.entries(s.LOCATION_PAGES)) {
         breadcrumbSchema([['Home', '/'], [l.h1, path]]),
       ],
     },
-    html: wrapShell(
-      `<article><h1>${esc(l.h1)}</h1><p>${esc(l.lead)}</p>` +
-        l.body.map((t) => `<p>${esc(t)}</p>`).join('') +
+    html: wrapSubpage(
+      'Bengaluru · India',
+      l.h1,
+      l.lead,
+      l.body.map((t) => `<p>${esc(t)}</p>`).join('') +
         `<h2>What you can hire me for</h2><ul>${l.included.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` +
         `<h2>Explore services</h2><ul>${s.SERVICES.map((svc) => `<li><a href="/services/${svc.id}">${esc(svc.title)}</a> — ${esc(svc.summary)}</li>`).join('')}</ul>` +
-        `<h2>Recent client work</h2><ul>${relatedProjects.map((x) => `<li><a href="/work/${x.id}">${esc(x.title)}</a> — ${esc(x.summary)}</li>`).join('')}</ul></article>`
+        `<h2>Recent client work</h2><ul>${relatedProjects.map((x) => `<li><a href="/work/${x.id}">${esc(x.title)}</a> — ${esc(x.summary)}</li>`).join('')}</ul>`
     ),
   });
 }
@@ -313,14 +357,15 @@ for (const svc of s.SERVICES) {
         breadcrumbSchema([['Home', '/'], ['Services', '/services'], [svc.title, path]]),
       ],
     },
-    html: wrapShell(
-      `<article><h1>${esc(svc.h1)}</h1><p>${esc(svc.lead)}</p>` +
-        svc.body.map((para) => `<p>${esc(para)}</p>`).join('') +
+    html: wrapSubpage(
+      `Service ${svc.index} · ${svc.title}`,
+      svc.h1,
+      svc.lead,
+      svc.body.map((para) => `<p>${esc(para)}</p>`).join('') +
         `<h2>What’s Included</h2><ul>${svc.deliverables.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` +
         `<h2>The Process</h2><ol>${svc.process.map((step) => `<li><strong>${esc(step.step)}</strong> — ${esc(step.detail)}</li>`).join('')}</ol>` +
         (svc.faqs?.length ? `<h2>FAQ</h2>${svc.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}` : '') +
-        (relatedProjects.length ? `<h2>Related Work</h2><ul>${relatedProjects.map((x) => `<li><a href="/work/${x.id}">${esc(x.title)}</a> — ${esc(x.summary)}</li>`).join('')}</ul>` : '') +
-        `</article>`
+        (relatedProjects.length ? `<h2>Related Work</h2><ul>${relatedProjects.map((x) => `<li><a href="/work/${x.id}">${esc(x.title)}</a> — ${esc(x.summary)}</li>`).join('')}</ul>` : '')
     ),
   });
 }
@@ -351,8 +396,11 @@ for (const post of b.BLOG_POSTS) {
         breadcrumbSchema([['Home', '/'], ['Blog', '/blog'], [post.title, path]]),
       ],
     },
-    html: wrapShell(
-      `<article><h1>${esc(post.title)}</h1><p>${esc(post.subtitle)}</p><p><time datetime="${esc(post.date)}">${esc(post.date)}</time> · ${esc(post.readingTime)}</p><p>${esc(post.excerpt)}</p>` +
+    html: wrapSubpage(
+      `${post.category} · ${post.date} · ${post.readingTime}`,
+      post.title,
+      post.subtitle,
+      `<p>${esc(post.excerpt)}</p>` +
         post.sections
           .map(
             (sec) =>
@@ -363,7 +411,7 @@ for (const post of b.BLOG_POSTS) {
               `</section>`
           )
           .join('') +
-        `<p>Need help with your website? Hire a <a href="/freelance-web-developer-bangalore">freelance web developer in Bangalore</a> or remotely across <a href="/freelance-web-developer-india">India</a>.</p></article>`
+        `<p>Need help with your website? Hire a <a href="/freelance-web-developer-bangalore">freelance web developer in Bangalore</a> or remotely across <a href="/freelance-web-developer-india">India</a>.</p>`
     ),
   });
 }
@@ -392,13 +440,15 @@ for (const project of p.PROJECTS) {
         breadcrumbSchema([['Home', '/'], ['Work', '/work'], [project.title, path]]),
       ],
     },
-    html: wrapShell(
-      `<article><h1>${esc(project.title)}</h1><p>${esc(project.kicker)} · ${esc(project.region)} · ${esc(project.year)}</p>` +
-        `<p>${esc(project.summary)}</p>` +
+    html: wrapSubpage(
+      `${project.index} · ${project.region} · ${project.year} · ${project.shortCategory}`,
+      project.title,
+      project.kicker,
+      `<p>${esc(project.summary)}</p>` +
         `<h2>The Context</h2><p>${esc(project.problem)}</p>` +
         `<h2>The Solution</h2><p>${esc(project.solution)}</p><p>${esc(project.description)}</p>` +
         `<h2>The Outcome</h2><p>${esc(project.outcome)}</p>` +
-        `<p><a href="${esc(project.liveUrl)}" rel="noopener noreferrer">Visit live site (${esc(project.domain)})</a> · <a href="/work">See all projects</a></p></article>`
+        `<p><a href="${esc(project.liveUrl)}" rel="noopener noreferrer">Visit live site (${esc(project.domain)})</a> · <a href="/work">See all projects</a></p>`
     ),
   });
 }
@@ -409,6 +459,7 @@ const injectPage = (meta, htmlBody, schemaObj, includeCanonical = true) => {
   const canonicalUrl = `${SITE}${meta.canonicalPath}`;
   const ogImg = absUrl(meta.ogImage);
   const headAdditions =
+    PRERENDER_CSS +
     (includeCanonical ? `<link rel="canonical" href="${esc(canonicalUrl)}" />` : '') +
     `<meta property="og:url" content="${esc(canonicalUrl)}" />` +
     (schemaObj ? `<script type="application/ld+json">${JSON.stringify(schemaObj)}</script>` : '');
@@ -444,8 +495,11 @@ fs.writeFileSync(
   'dist/404.html',
   injectPage(
     notFoundMeta,
-    wrapShell(
-      `<h1>Page Not Found</h1><p>This page moved or does not exist.</p><p><a href="/">Back to home</a> · <a href="/services">Explore services</a> · <a href="/work">See portfolio</a></p>`
+    wrapSubpage(
+      '404 · Not Found',
+      'Page Not Found',
+      'This page moved or does not exist.',
+      `<p><a href="/">Back to home</a> · <a href="/services">Explore services</a> · <a href="/work">See portfolio</a></p>`
     ),
     null,
     false
