@@ -15,8 +15,8 @@ export const ServicesPage: React.FC = () => {
         <div className="container">
           <div className="about-text">Capabilities · 6 Core Services</div>
           <h1 className="subpage-h1">
-            <span className="hero-kw">Website development services in Bangalore</span>
-            <span className="block">THIS IS</span>
+            <span className="hero-kw">Website development services in Bangalore</span>{' '}
+            <span className="block">THIS IS</span>{' '}
             <span className="block subpage-h1--orange">MY THING</span>
           </h1>
           <p className="subpage-lead">
@@ -30,36 +30,36 @@ export const ServicesPage: React.FC = () => {
           <div className="services-cards-grid">
             {DETAILED_SERVICES.map((service) => {
               const iconMeta = VISUAL_SERVICES.find((s) => s.id === service.id);
+              const href = `/services/${service.id}`;
               return (
-                <article
-                  key={service.id}
-                  className="service-dir-card"
-                  onClick={() => navigate(`/services/${service.id}`)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      navigate(`/services/${service.id}`);
-                    }
-                  }}
-                  role="link"
-                  tabIndex={0}
-                >
-                  <div className="service-dir-card__top">
-                    <span className="service-dir-card__num">{service.index}</span>
-                    {iconMeta && (
-                      <div className="service-dir-card__icon">
-                        <ServiceIcon type={iconMeta.iconType} />
-                      </div>
-                    )}
-                  </div>
-                  <h2 className="service-dir-card__title">{service.title}</h2>
-                  <p className="service-dir-card__summary">{service.summary}</p>
-                  <div className="service-dir-card__chips">
-                    {service.deliverables.slice(0, 3).map((d) => (
-                      <span key={d}>{d}</span>
-                    ))}
-                  </div>
-                  <span className="service-dir-card__cta">Explore service ↗</span>
+                <article key={service.id} className="service-dir-card-wrap">
+                  <a
+                    href={href}
+                    className="service-dir-card"
+                    onClick={(e) => {
+                      if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        navigate(href);
+                      }
+                    }}
+                  >
+                    <div className="service-dir-card__top">
+                      <span className="service-dir-card__num">{service.index}</span>
+                      {iconMeta && (
+                        <div className="service-dir-card__icon">
+                          <ServiceIcon type={iconMeta.iconType} />
+                        </div>
+                      )}
+                    </div>
+                    <h2 className="service-dir-card__title">{service.title}</h2>
+                    <p className="service-dir-card__summary">{service.summary}</p>
+                    <div className="service-dir-card__chips">
+                      {service.deliverables.slice(0, 3).map((d) => (
+                        <span key={d}>{d}</span>
+                      ))}
+                    </div>
+                    <span className="service-dir-card__cta">Explore service ↗</span>
+                  </a>
                 </article>
               );
             })}

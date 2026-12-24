@@ -51,7 +51,72 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: BlogPost[] = [
-  {"slug": "hire-freelance-web-developer-bangalore", "title": "How to Hire a Freelance Web Developer in Bangalore", "subtitle": "What to check, ask and agree on before you pay an advance.", "category": "Tutorials & Guides", "tags": ["Freelance", "Bangalore", "Hiring"], "date": "2026-12-23", "readingTime": "3 min read", "coverImage": "/images/blog/hire-freelance-web-developer-bangalore.png", "editorialBadge": "Editorial Guide", "excerpt": "A short checklist for Bangalore business owners choosing a freelance web developer.", "sections": [{"id": "check-work", "heading": "Check Live Work First", "paragraphs": ["Open the sites in a developer’s portfolio on your phone. Ask which parts they designed or built, and ask to speak to a past client."]}, {"id": "agree-scope", "heading": "Agree the Scope in Writing", "paragraphs": ["A clear written scope prevents most disputes."], "bullets": ["Pages and features included, and how many rounds of changes.", "Timeline and payment milestones.", "Who owns the domain, hosting, code and content.", "What support you get after launch."]}, {"id": "freelancer-or-agency", "heading": "Freelancer or Agency?", "paragraphs": ["A freelancer suits focused projects where you want to talk to the person doing the work. An agency can suit larger projects that need several specialists at once."]}]},
+  {
+    slug: 'hire-freelance-web-developer-bangalore',
+    title: 'How to Hire a Freelance Web Developer in Bangalore',
+    subtitle: 'What to check, ask and agree on before you pay an advance.',
+    category: 'Tutorials & Guides',
+    tags: ['Freelance', 'Bangalore', 'Hiring', 'Web Development'],
+    date: '2026-12-23',
+    readingTime: '4 min read',
+    coverImage: '/images/blog/hire-freelance-web-developer-bangalore.webp',
+    editorialBadge: 'Editorial Guide',
+    excerpt:
+      'A practical checklist for Bangalore startups and business owners choosing a freelance web developer—covering portfolios, scope, ownership, SEO basics, and post-launch care.',
+    sections: [
+      {
+        id: 'check-work',
+        heading: 'Check Live Work on Your Phone First',
+        paragraphs: [
+          'Screenshots rarely tell the full story. Open two or three live websites from a developer’s portfolio on your own phone over mobile data. Check how quickly the first screen loads, whether text is easy to read without pinching, and whether menus, forms, and WhatsApp or call buttons feel effortless to tap.',
+          'Ask specifically which parts the developer designed or built themselves—layout, theme customisation, content upload, speed tuning, or ongoing maintenance—and ask if you can verify a past client project.',
+        ],
+        bullets: [
+          'Test navigation, contact forms, and mobile menus at real thumb reach.',
+          'Look for clean typography, consistent spacing, and zero horizontal overflow.',
+          'Check whether the portfolio covers sites similar to yours (corporate, Shopify store, or WordPress CMS).',
+        ],
+      },
+      {
+        id: 'choose-platform',
+        heading: 'Pick a Platform That Matches How Often You Edit',
+        paragraphs: [
+          'Before comparing quotes, decide who will update the site after launch. A Shopify store suits product-led e-commerce and multi-currency selling. WordPress with a clean Elementor layout works well when marketing teams update service pages, clinics, or listings regularly. A custom HTML, CSS, JavaScript, or React site fits focused brand sites that prioritise speed and bespoke interactions.',
+          'A dependable freelancer recommends the platform that fits your business workflow—not just the one they happen to prefer for every client.',
+        ],
+      },
+      {
+        id: 'agree-scope',
+        heading: 'Agree the Scope and Ownership in Writing',
+        paragraphs: [
+          'Most website delays happen because scope was discussed casually on a call instead of written down. A clear one-page scope protects both you and the developer and keeps timelines predictable.',
+        ],
+        bullets: [
+          'Exact pages, features, integrations (forms, WhatsApp, payments, multilingual setup), and revision rounds included.',
+          'Milestones tied to deliverables (wireframe/design approval, staging build, launch handover).',
+          'Explicit ownership: the domain, hosting account, repository/code, CMS admin login, and media assets stay in your name.',
+          'On-page SEO baseline included: titles, meta descriptions, clean URLs, canonicals, sitemap, and mobile responsiveness.',
+          'What post-launch support covers—bug fixes, handover walkthrough, backups, or optional maintenance.',
+        ],
+      },
+      {
+        id: 'freelancer-or-agency',
+        heading: 'Freelancer or Agency in Bengaluru?',
+        paragraphs: [
+          'A freelance web developer works best for focused business sites, Shopify storefronts, WordPress builds, and redesigns where direct communication matters. You speak straight to the person designing and coding the site, so feedback loops stay short and nothing disappears inside account-manager handoffs.',
+          'An agency can make sense when a large campaign simultaneously requires dedicated copywriters, photographers, paid media buyers, and several engineers working in parallel.',
+        ],
+      },
+      {
+        id: 'questions-to-ask',
+        heading: 'Five Questions Worth Asking on the Discovery Call',
+        paragraphs: [
+          'You do not need technical jargon to evaluate a developer well. Ask how they structure mobile layouts, how they handle backups and launch testing, who provides final copy and images, how they measure page speed, and how quickly they respond after the site goes live.',
+          'Clear, plain-English answers are usually the strongest sign that the project itself will run smoothly.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'wordpress-vs-custom-frontend-builds',
     title: 'WordPress with Elementor or a Custom HTML/CSS/JS Build?',
@@ -59,8 +124,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'WordPress Development',
     tags: ['WordPress', 'Elementor', 'Architecture', 'CMS'],
     date: '2026-11-18',
-    readingTime: '6 min read',
-    coverImage: '/images/blog/wordpress-vs-custom-frontend-builds.png',
+    readingTime: '3 min read',
+    coverImage: '/images/blog/wordpress-vs-custom-frontend-builds.webp',
     featured: true,
     editorialBadge: 'Editorial Guide',
     excerpt:
@@ -107,7 +172,13 @@ export const BLOG_POSTS: BlogPost[] = [
           'Evaluate editing cadence, hosting simplicity, and long-term maintenance before selecting a stack. Never pick a CMS out of habit when a lightweight static build serves the business cleaner.',
         ],
       },
-      {"id": "cost-and-care", "heading": "Think About Upkeep, Not Just the Build", "paragraphs": ["WordPress needs regular core, theme and plugin updates plus backups. A static build has fewer moving parts, but content changes usually go through a developer. Ask who will do that work before you choose."]},
+      {
+        id: 'cost-and-care',
+        heading: 'Think About Upkeep, Not Just the Build',
+        paragraphs: [
+          'WordPress needs regular core, theme and plugin updates plus backups. A static build has fewer moving parts, but content changes usually go through a developer. Ask who will do that work before you choose.',
+        ],
+      },
     ],
   },
   {
@@ -117,8 +188,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Tutorials & Guides',
     tags: ['Shopify', 'RTL', 'Multi-Currency', 'UAE'],
     date: '2026-11-10',
-    readingTime: '7 min read',
-    coverImage: '/images/blog/bilingual-multi-currency-shopify-uae.png',
+    readingTime: '3 min read',
+    coverImage: '/images/blog/bilingual-multi-currency-shopify-uae.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
       'Key layout, directional CSS, and currency-formatting lessons from delivering luxury fragrance e-commerce storefronts in the UAE.',
@@ -146,7 +217,13 @@ export const BLOG_POSTS: BlogPost[] = [
           'Cross-border Gulf shoppers expect immediate price clarity in AED, QAR, SAR, or USD without surprises at checkout. Keep the language and currency selector accessible in the top header and mobile drawer.',
         ],
       },
-      {"id": "test-both", "heading": "Test Both Languages Through to Checkout", "paragraphs": ["Check product pages, cart and checkout in English and Arabic on a phone. Look for mirrored icons, clipped text, untranslated app widgets and prices that change format between steps."]},
+      {
+        id: 'test-both',
+        heading: 'Test Both Languages Through to Checkout',
+        paragraphs: [
+          'Check product pages, cart and checkout in English and Arabic on a phone. Look for mirrored icons, clipped text, untranslated app widgets and prices that change format between steps.',
+        ],
+      },
     ],
   },
   {
@@ -156,8 +233,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Website Performance',
     tags: ['Performance', 'Core Web Vitals', 'Shopify', 'LCP'],
     date: '2026-10-28',
-    readingTime: '6 min read',
-    coverImage: '/images/blog/speed-up-shopify-store-core-web-vitals.png',
+    readingTime: '3 min read',
+    coverImage: '/images/blog/speed-up-shopify-store-core-web-vitals.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
       'How image dimensions, font preloading, and disciplined third-party script loading keep hero sections crisp and fast on mobile connections.',
@@ -166,7 +243,7 @@ export const BLOG_POSTS: BlogPost[] = [
         id: 'protect-lcp',
         heading: 'Prioritize the Above-the-Fold Hero Asset',
         paragraphs: [
-          'Never lazy-load the primary hero image. Explicitly define width and height attributes to eliminate Cumulative Layout Shift (CLS) while preloading critical display fonts.',
+          'Never lazy-load the primary hero image. Explicitly define width and height attributes to eliminate Cumulative Layout Shift (CLS) while preloading critical display fonts and converting heavy PNG banners to WebP.',
         ],
         code: {
           language: 'html',
@@ -188,7 +265,18 @@ export const BLOG_POSTS: BlogPost[] = [
           'Unused review widgets, chat overlays, and analytics pixels frequently dominate main-thread blocking time. Remove orphaned script tags whenever an app is uninstalled.',
         ],
       },
-      {"id": "targets", "heading": "The Numbers to Aim For", "paragraphs": ["Google rates a page as good when these are met for at least 75% of visits. INP replaced First Input Delay in March 2024."], "bullets": ["Largest Contentful Paint: 2.5 seconds or less.", "Interaction to Next Paint: 200 milliseconds or less.", "Cumulative Layout Shift: 0.1 or less."]},
+      {
+        id: 'targets',
+        heading: 'The Numbers to Aim For',
+        paragraphs: [
+          'Google rates a page as good when these are met for at least 75% of visits. INP replaced First Input Delay in March 2024.',
+        ],
+        bullets: [
+          'Largest Contentful Paint: 2.5 seconds or less.',
+          'Interaction to Next Paint: 200 milliseconds or less.',
+          'Cumulative Layout Shift: 0.1 or less.',
+        ],
+      },
     ],
   },
   {
@@ -198,8 +286,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Frontend Development',
     tags: ['Responsive', 'CSS', 'Mobile-First', 'Accessibility'],
     date: '2026-10-15',
-    readingTime: '5 min read',
-    coverImage: '/images/blog/responsive-ergonomics-real-devices.png',
+    readingTime: '2 min read',
+    coverImage: '/images/blog/responsive-ergonomics-real-devices.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
       'Why clamp() typography, 44px minimum touch targets, and zero horizontal overflow matter more than decorative desktop animations.',
@@ -227,7 +315,13 @@ export const BLOG_POSTS: BlogPost[] = [
           'Keep interactive navigation pills, filter chips, and accordion triggers at least 44px tall with generous spacing so mobile visitors never mis-tap.',
         ],
       },
-      {"id": "mobile-first", "heading": "Why This Matters for Search", "paragraphs": ["Google indexes the mobile version of a site, so content hidden or missing on phones can cost you visibility. Test on a real handset over mobile data, not only a resized browser window."]},
+      {
+        id: 'mobile-first',
+        heading: 'Why This Matters for Search',
+        paragraphs: [
+          'Google indexes the mobile version of a site, so content hidden or missing on phones can cost you visibility. Test on a real handset over mobile data, not only a resized browser window.',
+        ],
+      },
     ],
   },
   {
@@ -237,47 +331,74 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Web Design & UI/UX',
     tags: ['UI/UX', 'Information Architecture', 'Wireframes'],
     date: '2026-10-02',
-    readingTime: '5 min read',
-    coverImage: '/images/blog/information-architecture-before-code.png',
+    readingTime: '3 min read',
+    coverImage: '/images/blog/information-architecture-before-code.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
-      'Why mapping user questions and decision paths before opening a visual editor produces calmer, higher-converting websites.',
+      'Why mapping user questions, service pages, and decision paths before opening a visual editor produces calmer, higher-converting, and better-ranking websites.',
     sections: [
       {
         id: 'map-questions',
         heading: 'Start With Visitor Questions, Not Sections',
         paragraphs: [
           'Every strong website answers four visitor questions within seconds: what you offer, who it is for, why it is credible, and how to take the next step.',
+          'When you map those questions onto wireframes first, headlines get sharper, navigation gets shorter, and unnecessary decorative sections disappear before development ever starts.',
         ],
       },
       {
         id: 'restraint-in-ui',
         heading: 'Visual Restraint Creates Perceived Quality',
         paragraphs: [
-          'Generous whitespace, disciplined glass translucency, and clear typographic contrast make content feel effortless to scan.',
+          'Generous whitespace, clear typographic contrast, and consistent spacing make content feel effortless to scan on both desktop monitors and phones. Users judge clarity faster than they notice animation.',
         ],
       },
-      {"id": "pages-and-search", "heading": "Give Each Search Intent Its Own Page", "paragraphs": ["A visitor looking for one service should land on a page about that service. Listing your pages and the question each one answers before design starts gives you clearer navigation and better search targets."]},
+      {
+        id: 'pages-and-search',
+        heading: 'Give Each Search Intent Its Own Page',
+        paragraphs: [
+          'A visitor searching for Shopify store development should land on a dedicated page about Shopify development—not a generic homepage paragraph buried halfway down the scroll.',
+          'Listing every core service, location, and case study alongside the exact question it answers creates both a clearer site menu and stronger internal linking for search engines.',
+        ],
+        bullets: [
+          'One primary topic and H1 per URL.',
+          'Descriptive internal anchor text between related services, case studies, and guides.',
+          'Plain-language URL slugs without unnecessary dates or stop words.',
+        ],
+      },
     ],
   },
   {
     slug: 'on-page-seo-checklist-small-business-website',
     title: 'On-Page SEO Checklist for Business & Service Websites',
-    subtitle: 'Semantic HTML, canonical tags, Open Graph metadata, and Schema.org JSON-LD in production.',
+    subtitle: 'Semantic HTML, crawlable links, canonical tags, Open Graph metadata, and Schema.org JSON-LD in production.',
     category: 'SEO & Optimization',
     tags: ['SEO', 'Schema.org', 'Structured Data', 'Metadata'],
     date: '2026-09-20',
-    readingTime: '6 min read',
-    coverImage: '/images/blog/on-page-seo-checklist-small-business-website.png',
+    readingTime: '4 min read',
+    coverImage: '/images/blog/on-page-seo-checklist-small-business-website.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
-      'A repeatable technical checklist ensuring search engines index clean URLs, structured business entities, and accurate social previews.',
+      'A repeatable technical and on-page SEO checklist so search engines actually crawl, index, understand, and rank every service page on your business website.',
     sections: [
       {
-        id: 'canonical-and-headings',
-        heading: 'One H1 Per Route & Clean Canonicals',
+        id: 'crawlability-and-links',
+        heading: 'Make Every Page Crawlable With Real Links and a Sitemap',
         paragraphs: [
-          'Every route should resolve to a single canonical URL without unreplaced template placeholders, paired with a descriptive title and meta description.',
+          'Search engines discover pages through standard HTML anchor tags (<a href="...">) and your XML sitemap. Interactive JavaScript buttons or clickable div cards look fine to humans but can leave important service pages, case studies, and blog posts completely orphaned from crawlers.',
+          'Pair clean internal anchor links in your header, footer, and body copy with a live sitemap.xml referenced from robots.txt.',
+        ],
+        bullets: [
+          'Use real <a href> elements for every route change—reserve <button> for modals and state toggles.',
+          'Serve robots.txt at the domain root with an absolute Sitemap: URL.',
+          'Return HTTP 404 (and noindex) for missing URLs rather than rendering the homepage with HTTP 200.',
+        ],
+      },
+      {
+        id: 'canonical-and-headings',
+        heading: 'Unique Titles, Meta Descriptions, One H1 & Clean Canonicals',
+        paragraphs: [
+          'Every indexable route should resolve to a single canonical URL without trailing-slash duplicates or unreplaced environment variables. Write a unique title (around 50–60 characters) and meta description (around 140–160 characters) tailored to what that specific page delivers.',
+          'Add Open Graph and Twitter Card tags with an absolute HTTPS image URL so links shared on WhatsApp, LinkedIn, and X render sharp previews.',
         ],
         code: {
           language: 'json',
@@ -295,7 +416,27 @@ export const BLOG_POSTS: BlogPost[] = [
 }`,
         },
       },
-      {"id": "local-seo", "heading": "Local SEO for Bangalore Businesses", "paragraphs": ["If you serve customers in Bangalore, what happens off your website matters too."], "bullets": ["Set up and verify a Google Business Profile.", "Keep your name, address and phone number identical everywhere.", "Ask real customers for reviews.", "Submit your sitemap in Google Search Console."]},
+      {
+        id: 'structured-data-and-speed',
+        heading: 'Add Accurate Schema.org Data & Fast WebP Images',
+        paragraphs: [
+          'Use JSON-LD structured data to clearly identify your business entity, services, articles, breadcrumbs, and FAQs. Keep every field honest and visible on the page—never add invented ratings or hidden keywords.',
+          'Compress hero, project, and blog photography to WebP, set explicit width and height attributes to prevent layout shifts, and keep initial JavaScript bundles lean so mobile visitors see real content fast.',
+        ],
+      },
+      {
+        id: 'local-seo',
+        heading: 'Local SEO for Bangalore Businesses',
+        paragraphs: [
+          'On-page fixes make your site eligible to rank; off-page trust signals decide how high you climb in competitive Bengaluru search results.',
+        ],
+        bullets: [
+          'Set up and verify a Google Business Profile aligned with your exact services.',
+          'Keep your name, location, email, and phone number identical across your site, LinkedIn, GitHub, and directories.',
+          'Ask happy real clients for honest Google reviews and portfolio credits.',
+          'Submit your sitemap in Google Search Console and Bing Webmaster Tools, then inspect indexing status after launch.',
+        ],
+      },
     ],
   },
   {
@@ -305,8 +446,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'JavaScript & React',
     tags: ['React', 'TypeScript', 'Spatial UI', 'Motion'],
     date: '2026-12-04',
-    readingTime: '6 min read',
-    coverImage: '/images/blog/responsive-ergonomics-real-devices.png',
+    readingTime: '2 min read',
+    coverImage: '/images/blog/responsive-ergonomics-real-devices.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
       'Exploring how CSS 3D perspective, pointer parallax, and accessible React state create spatial depth at 60fps.',
@@ -326,35 +467,48 @@ export const BLOG_POSTS: BlogPost[] = [
 }`,
         },
       },
-      {"id": "performance", "heading": "Keep Motion Cheap", "paragraphs": ["Animate transform and opacity, avoid animating width or top, and test on a mid-range phone. Depth effects should never delay the content people came for."]},
+      {
+        id: 'performance',
+        heading: 'Keep Motion Cheap',
+        paragraphs: [
+          'Animate transform and opacity, avoid animating width or top, and test on a mid-range phone. Depth effects should never delay the content people came for.',
+        ],
+      },
     ],
   },
   {
     slug: 'developer-workflow-handoff-checklist',
     title: 'Design-to-Development Handoff: Tools & QA Routine Before Launch',
-    subtitle: 'Practical pre-launch checks covering Adobe XD specs, responsive breakpoints, forms, and backups.',
+    subtitle: 'Practical pre-launch checks covering Adobe XD specs, responsive breakpoints, forms, SEO, and backups.',
     category: 'Developer Tools',
     tags: ['Adobe XD', 'QA', 'Launch Checklist', 'Workflow'],
     date: '2026-09-05',
-    readingTime: '4 min read',
-    coverImage: '/images/blog/hire-freelance-web-developer-bangalore.png',
+    readingTime: '3 min read',
+    coverImage: '/images/blog/hire-freelance-web-developer-bangalore.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
-      'A checklist for verifying typography scale, form error states, favicon/OG tags, and backups before shipping any site.',
+      'A pre-launch quality gate for verifying typography scale, form states, favicons, canonicals, OG tags, and backups before shipping any client website.',
     sections: [
       {
         id: 'pre-flight-qa',
         heading: 'Pre-Launch Quality Gate',
         paragraphs: [
-          'Before pointing DNS or sharing a live URL, verify every interactive form state, 404 fallback, canonical tag, and mobile menu interaction.',
+          'Before pointing DNS or sharing a live URL, verify every interactive form state, 404 fallback, canonical tag, and mobile menu interaction across narrow phone, tablet, and desktop widths.',
         ],
         bullets: [
-          'Test contact form validation, loading, and failure recovery states.',
-          'Inspect console logs for 404 image or font errors.',
-          'Confirm keyboard Tab order and Escape key behavior on modals.',
+          'Test contact form validation, sending, success, and failure recovery states.',
+          'Inspect browser console and network tabs for 404 images, fonts, or blocked scripts.',
+          'Confirm keyboard Tab order, visible focus outlines, and Escape key behavior on modals.',
+          'Verify robots.txt, sitemap.xml, canonical links, and social preview images resolve with HTTP 200.',
         ],
       },
-      {"id": "after-launch", "heading": "After the Site Goes Live", "paragraphs": ["Submit the sitemap, confirm analytics is recording, send a test enquiry and take a fresh backup. Check Search Console again after a week for indexing errors."]},
+      {
+        id: 'after-launch',
+        heading: 'After the Site Goes Live',
+        paragraphs: [
+          'Submit the sitemap in Google Search Console, confirm analytics is recording real pageviews, send a live test enquiry, and take a fresh backup. Recheck Search Console coverage and Core Web Vitals after a week to catch any crawl or mobile issues early.',
+        ],
+      },
     ],
   },
   {
@@ -364,8 +518,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Developer Journey',
     tags: ['Career', 'UX Design', 'Bengaluru', 'Freelance'],
     date: '2026-08-22',
-    readingTime: '5 min read',
-    coverImage: '/images/blog/hire-freelance-web-developer-bangalore.png',
+    readingTime: '3 min read',
+    coverImage: '/images/blog/hire-freelance-web-developer-bangalore.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
       'How formal UX foundations and five years across agency and product teams shaped a clarity-first approach to web engineering.',
@@ -374,10 +528,17 @@ export const BLOG_POSTS: BlogPost[] = [
         id: 'agency-to-product',
         heading: 'Lessons Across Agency & Product Environments',
         paragraphs: [
-          'Building websites for healthcare clinics in Australia, fragrance brands in the UAE, and enterprises in India reinforces one lesson: clarity always outlasts ornament.',
+          'Building websites across agency teams (Brandshark, Buzzzcraft, Shopamarketing) and product environments (Bova Technologies) taught me that healthcare clinics in Australia, fragrance houses in the UAE, and growing businesses in India all share one requirement: visitors need clarity immediately.',
+          'Trends age quickly, heavy animations slow down mid-range phones, and cluttered menus quietly cost enquiries. Clear hierarchy, dependable speed, and honest copy outlast ornament every time.',
         ],
       },
-      {"id": "working-together", "heading": "What That Means for Your Project", "paragraphs": ["You work with one person from wireframe to launch, so design decisions are made with the build in mind."]},
+      {
+        id: 'working-together',
+        heading: 'What That Means for Your Project',
+        paragraphs: [
+          'Holding a BSc in UX Design & Development means I think about user flows, wireframes, responsive breakpoints, accessibility, and SEO while designing—not as an afterthought after launch. You work directly with one person from first conversation to live site.',
+        ],
+      },
     ],
   },
   {
@@ -387,8 +548,8 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Experiments & Ideas',
     tags: ['Design System', 'Glassmorphism', 'Contrast', 'Spatial'],
     date: '2026-12-08',
-    readingTime: '4 min read',
-    coverImage: '/images/blog/information-architecture-before-code.png',
+    readingTime: '2 min read',
+    coverImage: '/images/blog/information-architecture-before-code.webp',
     editorialBadge: 'Editorial Guide',
     excerpt:
       'A design experiment showing why warm off-white canvases (#F7F7F5), subtle translucency, and hairline borders outperform heavy neon blur.',
@@ -412,7 +573,13 @@ export const BLOG_POSTS: BlogPost[] = [
 }`,
         },
       },
-      {"id": "contrast", "heading": "Check Contrast Over the Busiest Background", "paragraphs": ["WCAG AA asks for a 4.5:1 ratio for normal text and 3:1 for large text. Measure it where the backdrop is darkest or busiest, and provide a solid fallback."]},
+      {
+        id: 'contrast',
+        heading: 'Check Contrast Over the Busiest Background',
+        paragraphs: [
+          'WCAG AA asks for a 4.5:1 ratio for normal text and 3:1 for large text. Measure it where the backdrop is darkest or busiest, and provide a solid fallback.',
+        ],
+      },
     ],
   },
 ];

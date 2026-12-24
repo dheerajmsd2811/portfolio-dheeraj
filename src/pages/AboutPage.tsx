@@ -13,22 +13,22 @@ export const AboutPage: React.FC = () => {
           <div>
             <div className="about-text">About Me · {PROFILE.location}</div>
             <h1 className="subpage-h1">
-            <span className="hero-kw">Freelance web developer and UI/UX designer in Bangalore</span>
-              <span className="block">DESIGNER EYE.</span>
+              <span className="hero-kw">Freelance web developer and UI/UX designer in Bangalore</span>{' '}
+              <span className="block">DESIGNER EYE.</span>{' '}
               <span className="block subpage-h1--orange">BUILDER HANDS.</span>
             </h1>
             <p className="subpage-lead">{PROFILE.aboutLead}</p>
             <p className="subpage-lead">I’m based in Bengaluru, so Bangalore clients can reach me in their own working day, and you deal with me from the first call to launch.</p>
             <div className="about-hero-actions">
               <CtaPillButton label="Let’s Talk" onClick={() => openContact('Let’s collaborate')} />
-              <StrokeNavPill label="See selected work" onClick={() => navigate('/work')} />
-              <StrokeNavPill label="Website Collections" href={THEMES_URL} />
+              <StrokeNavPill href="/work" label="See selected work" onClick={() => navigate('/work')} />
+              <StrokeNavPill label="Website Collections" href={THEMES_URL} external />
             </div>
           </div>
 
           <div className="about-portrait-card">
             <div className="about-portrait-card__frame">
-              <img src={PROFILE.portrait} alt="Dheeraj Kumar, Web Developer and UI/UX Designer" />
+              <img src={PROFILE.portrait} alt="Dheeraj Kumar, Web Developer and UI/UX Designer" width={800} height={1200} decoding="async" />
             </div>
             <span className="about-portrait-card__sticker" aria-hidden="true">BLR · 12.91° N</span>
           </div>

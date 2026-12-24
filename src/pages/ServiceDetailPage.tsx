@@ -20,7 +20,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId 
       <div className="subpage case-not-found">
         <div className="container">
           <h1 className="subpage-h1">Service not found</h1>
-          <CtaPillButton label="All services" onClick={() => navigate('/services')} />
+          <CtaPillButton href="/services" label="All services" onClick={() => navigate('/services')} />
         </div>
       </div>
     );
@@ -37,7 +37,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId 
           <div>
             <div className="about-text">Service {service.index} · {service.title}</div>
             <h1 className="subpage-h1">
-              <span className="block subpage-h1--orange">{service.title}</span>
+              <span className="block subpage-h1--orange">{service.title}</span>{' '}
               <span className="hero-kw">{service.title} services in Bangalore</span>
             </h1>
             <p className="subpage-lead">{service.lead}</p>
@@ -141,7 +141,7 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId 
                   <div className="about-text">Proof in Production</div>
                   <h2 className="section-heading">RELATED WORK</h2>
                 </div>
-                <CtaPillButton label="See all work" onClick={() => navigate('/work')} />
+                <CtaPillButton href="/work" label="See all work" onClick={() => navigate('/work')} />
               </div>
               <div className="projects-list projects-list--2">
                 {relatedProjects.slice(0, 2).map((p) => (
@@ -155,18 +155,54 @@ export const ServiceDetailPage: React.FC<ServiceDetailPageProps> = ({ serviceId 
           <div className="service-related-strip">
             <div className="about-text">Also Worth Exploring</div>
             <div className="related-service-pills">
-              {relatedServices.map((rs) => (
-                <button
-                  key={rs.id}
-                  type="button"
-                  className="related-service-pill"
-                  onClick={() => navigate(`/services/${rs.id}`)}
-                >
-                  <span>{rs.index}</span>
-                  <strong>{rs.title}</strong>
-                  <span>↗</span>
-                </button>
-              ))}
+              {relatedServices.map((rs) => {
+                const href = `/services/${rs.id}`;
+                return (
+                  <a
+                    key={rs.id}
+                    href={href}
+                    className="related-service-pill"
+                    onClick={(e) => {
+                      if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        navigate(href);
+                      }
+                    }}
+                  >
+                    <span>{rs.index}</span>
+                    <strong>{rs.title}</strong>
+                    <span>↗</span>
+                  </a>
+                );
+              })}
+              <a
+                href="/freelance-web-developer-bangalore"
+                className="related-service-pill"
+                onClick={(e) => {
+                  if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/freelance-web-developer-bangalore');
+                  }
+                }}
+              >
+                <span>BLR</span>
+                <strong>Hire in Bangalore</strong>
+                <span>↗</span>
+              </a>
+              <a
+                href="/freelance-web-developer-india"
+                className="related-service-pill"
+                onClick={(e) => {
+                  if (e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate('/freelance-web-developer-india');
+                  }
+                }}
+              >
+                <span>IN</span>
+                <strong>Hire in India</strong>
+                <span>↗</span>
+              </a>
             </div>
           </div>
         </div>

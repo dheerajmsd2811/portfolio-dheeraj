@@ -1216,3 +1216,27 @@ html { overflow-x: clip; }
 /* Menu labels stay on one line instead of splitting mid-word */
 .footer-top-right-top .wave-text { flex-wrap: nowrap; white-space: nowrap; }
 .footer-top-right-top { gap: clamp(1rem, 2.5vw, 4rem); }
+
+/* SEO anchor wrappers: preserve exact card and link styling */
+a.project-card-link { display: block; text-decoration: none; color: inherit; }
+.service-dir-card-wrap, .blog-card-wrap { display: flex; min-width: 0; }
+.service-dir-card-wrap > .service-dir-card, .blog-card-wrap > .blog-card { flex: 1; text-decoration: none; color: inherit; }
+.blog-card--featured-wrap { grid-column: span 2; }
+a.related-service-pill, a.service-block { text-decoration: none; color: inherit; }
+a.faq-action-link { text-decoration: none; }
+a.footer-link { text-decoration: none; color: inherit; }
+.location-page h2 { margin-top: 2.25rem; }
+.location-page ul { padding-left: 1.25rem; }
+.location-page li { margin-bottom: 0.5rem; }
+.location-page a { color: var(--brand-primary); font-weight: 600; text-underline-offset: 0.18em; }
+.location-page p:last-child a { color: var(--brand-black); }
+
+/* Prevent header clipping on narrow desktop / landscape tablet widths (768–991px) */
+@media (max-width: 991px) {
+  .navbar-wrap { grid-template-columns: auto 1fr auto; }
+  .navbar-links, .navbar-right { display: none; }
+  .navbar-logo-btn { grid-column: 1 / 2; justify-self: start; }
+  .navbar-logo-btn--hide-sm { display: none; }
+  .two26-nav-toggle-btn { display: inline-flex; grid-column: 3 / 4; }
+  .blog-card--featured-wrap { grid-column: span 1; }
+}

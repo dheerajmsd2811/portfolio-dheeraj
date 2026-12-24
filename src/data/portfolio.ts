@@ -139,6 +139,7 @@ export const PROFILE = {
     },
   ],
   socials: [
+    { label: 'GitHub', url: 'https://github.com/dheerajmsd2811', handle: '@dheerajmsd2811' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/dheerajmsd/', handle: '/in/dheerajmsd' },
     { label: 'Instagram', url: 'https://instagram.com/dheeraj_klaus/', handle: '@dheeraj_klaus' },
     { label: 'Facebook', url: 'https://facebook.com/dheeraj2811/', handle: '/dheeraj2811' },
@@ -166,7 +167,7 @@ export const PROJECTS: Project[] = [
     monogram: 'OA',
     domain: 'oudalfaisalll.com',
     kicker: 'Bilingual Luxury Fragrance Storefront',
-    image: '/images/projects/oud-alfaisal.png',
+    image: '/images/projects/oud-alfaisal.webp',
     summary:
       'Bilingual English & Arabic Shopify storefront for a Gulf oud and fragrance house, featuring multi-currency pricing and curated gifting collections.',
     description:
@@ -204,7 +205,7 @@ export const PROJECTS: Project[] = [
     monogram: 'HF',
     domain: 'houseofavola.com',
     kicker: 'Editorial Perfumery E-commerce',
-    image: '/images/projects/house-of-favola.png',
+    image: '/images/projects/house-of-favola.webp',
     summary:
       'Story-led Shopify experience for a niche perfume house, pairing atmospheric editorial pages with a friction-free shopping flow.',
     description:
@@ -242,7 +243,7 @@ export const PROJECTS: Project[] = [
     monogram: 'FD',
     domain: 'fifthdesigns.com/ae',
     kicker: 'Creative & Technology Partner',
-    image: '/images/projects/fifth-designs.png',
+    image: '/images/projects/fifth-designs.webp',
     summary:
       'Agency website for Fifth Designs’ UAE presence, presenting multidisciplinary services, case studies, and direct client enquiry paths.',
     description:
@@ -280,7 +281,7 @@ export const PROJECTS: Project[] = [
     monogram: 'SB',
     domain: 'sblcorp.com',
     kicker: 'Enterprise Digital Architecture',
-    image: '/images/projects/sbl-corp.png',
+    image: '/images/projects/sbl-corp.webp',
     summary:
       'End-to-end UI/UX architecture and corporate web platform built for enterprise credibility, division discovery, and cross-device reach.',
     description:
@@ -318,7 +319,7 @@ export const PROJECTS: Project[] = [
     monogram: 'RS',
     domain: 'rsdentalgroup.com.au',
     kicker: 'Multi-Location Dental Practice',
-    image: '/images/projects/rs-dental-group.png',
+    image: '/images/projects/rs-dental-group.webp',
     summary:
       'Patient-centered WordPress website for RS Dental Group in Australia with clear treatment categories, clinic details, and direct appointment booking.',
     description:
@@ -356,7 +357,7 @@ export const PROJECTS: Project[] = [
     monogram: 'RM',
     domain: 'rolysmobiles.com.au',
     kicker: 'Local Telecom Partner & Repairs',
-    image: '/images/projects/rolys-mobiles.png',
+    image: '/images/projects/rolys-mobiles.webp',
     summary:
       'Conversion-oriented retail and mobile service website built for quick local browsing across Shepparton and Cobram stores.',
     description:
@@ -394,7 +395,7 @@ export const PROJECTS: Project[] = [
     monogram: 'BE',
     domain: 'beginningsearlylearners.com.au',
     kicker: 'Early Childhood Education',
-    image: '/images/projects/beginnings-early-learners.png',
+    image: '/images/projects/beginnings-early-learners.webp',
     summary:
       'Warm, parent-friendly website design showcasing early learning programs, spaces, and effortless tour booking.',
     description:
@@ -432,7 +433,7 @@ export const PROJECTS: Project[] = [
     monogram: 'CC',
     domain: 'completecaresupportservices.au',
     kicker: 'NDIS & Support Services Platform',
-    image: '/images/projects/complete-care.png',
+    image: '/images/projects/complete-care.webp',
     summary:
       'Dedicated support services web platform built for trust, accessible readability, and fast mobile navigation.',
     description:
@@ -618,7 +619,7 @@ export const SHOWCASE_REEL = [
     label: 'Bilingual Shopify',
     bg: '#C8A570',
     ink: '#1E150A',
-    image: '/images/projects/oud-alfaisal.png',
+    image: '/images/projects/oud-alfaisal.webp',
   },
   {
     id: 'reel-2',
@@ -627,7 +628,7 @@ export const SHOWCASE_REEL = [
     label: 'Perfumery Story',
     bg: '#F2E3D4',
     ink: '#23344D',
-    image: '/images/projects/house-of-favola.png',
+    image: '/images/projects/house-of-favola.webp',
   },
   {
     id: 'reel-3',
@@ -636,7 +637,7 @@ export const SHOWCASE_REEL = [
     label: 'UAE Agency',
     bg: '#161616',
     ink: '#F5E7C8',
-    image: '/images/projects/fifth-designs.png',
+    image: '/images/projects/fifth-designs.webp',
   },
   {
     id: 'reel-4',
@@ -645,7 +646,7 @@ export const SHOWCASE_REEL = [
     label: 'Enterprise AI',
     bg: '#0E2433',
     ink: '#ECFBF0',
-    image: '/images/projects/sbl-corp.png',
+    image: '/images/projects/sbl-corp.webp',
   },
   {
     id: 'reel-5',
@@ -654,7 +655,7 @@ export const SHOWCASE_REEL = [
     label: 'Healthcare UX',
     bg: '#0A74C0',
     ink: '#FFFFFF',
-    image: '/images/projects/rs-dental-group.png',
+    image: '/images/projects/rs-dental-group.webp',
   },
   {
     id: 'reel-6',
@@ -663,7 +664,7 @@ export const SHOWCASE_REEL = [
     label: 'Retail & Telecom',
     bg: '#F29F05',
     ink: '#10243C',
-    image: '/images/projects/rolys-mobiles.png',
+    image: '/images/projects/rolys-mobiles.webp',
   },
   {
     id: 'reel-7',
@@ -672,7 +673,7 @@ export const SHOWCASE_REEL = [
     label: 'Education Design',
     bg: '#EBD9C8',
     ink: '#254C52',
-    image: '/images/projects/beginnings-early-learners.png',
+    image: '/images/projects/beginnings-early-learners.webp',
   },
   {
     id: 'reel-8',
@@ -681,7 +682,7 @@ export const SHOWCASE_REEL = [
     label: 'Support Platform',
     bg: '#0E7985',
     ink: '#F4FBF6',
-    image: '/images/projects/complete-care.png',
+    image: '/images/projects/complete-care.webp',
   },
 ];
 

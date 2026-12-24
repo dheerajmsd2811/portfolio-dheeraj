@@ -5,10 +5,16 @@ interface PreloaderProps {
   onDone: () => void;
 }
 
+const SESSION_KEY = 'dk_intro_seen';
+
 export const Preloader: React.FC<PreloaderProps> = ({ onDone }) => {
   const [phase, setPhase] = useState<'drawing' | 'exit' | 'gone'>(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return 'gone';
+    if (typeof window === 'undefined') return 'gone';
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'gone';
+    try {
+      if (window.sessionStorage.getItem(SESSION_KEY) === '1') return 'gone';
+    } catch {
+      // Ignore storage errors in restricted browsing contexts.
     }
     return 'drawing';
   });
@@ -18,11 +24,16 @@ export const Preloader: React.FC<PreloaderProps> = ({ onDone }) => {
       onDone();
       return;
     }
-    const t1 = window.setTimeout(() => setPhase('exit'), 1050);
+    try {
+      window.sessionStorage.setItem(SESSION_KEY, '1');
+    } catch {
+      // Ignore storage errors.
+    }
+    const t1 = window.setTimeout(() => setPhase('exit'), 280);
     const t2 = window.setTimeout(() => {
       setPhase('gone');
       onDone();
-    }, 1600);
+    }, 620);
     return () => {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
@@ -39,7 +50,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onDone }) => {
         window.setTimeout(() => {
           setPhase('gone');
           onDone();
-        }, 400);
+        }, 240);
       }}
       role="status"
       aria-label="Loading portfolio"
