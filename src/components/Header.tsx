@@ -1,6 +1,6 @@
 import { SERVICES } from '../data/services';
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ChevronDown } from 'lucide-react';
 import { PROFILE, THEMES_URL } from '../data/portfolio';
 import { BrandWordmark, CtaPillButton, StrokeNavPill } from './BrandMark';
 import { useRouter } from './RouterContext';
@@ -44,6 +44,14 @@ export const Header: React.FC = () => {
     document.body.classList.toggle('nav-open', menuOpen);
     return () => document.body.classList.remove('nav-open');
   }, [menuOpen]);
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth >= 992) setMenuOpen(false);
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const handleNav = (to: string) => {
     setMenuOpen(false);
@@ -100,23 +108,31 @@ export const Header: React.FC = () => {
           <nav className="navbar-links" aria-label="Primary">
             <StrokeNavPill href="/work" label="Work" active={path === '/work'} onClick={() => handleNav('/work')} />
             <div className="nav-sub">
-              <StrokeNavPill href="/services" label="Services" active={path === '/services'} onClick={() => handleNav('/services')} />
-              <div className="nav-sub__menu">
-                {SERVICES.map((s) => (
-                  <a
-                    key={s.id}
-                    href={`/services/${s.id}`}
-                    onClick={(e) => {
-                      if (isPlainClick(e)) {
-                        e.preventDefault();
-                        e.currentTarget.blur();
-                        handleNav(`/services/${s.id}`);
-                      }
-                    }}
-                  >
-                    {s.title}
-                  </a>
-                ))}
+              <StrokeNavPill
+                href="/services"
+                label="Services"
+                icon={<ChevronDown size={14} strokeWidth={2.2} className="nav-sub__caret" />}
+                active={path === '/services' || path.startsWith('/services/')}
+                onClick={() => handleNav('/services')}
+              />
+              <div className="nav-sub__menu-wrap">
+                <div className="nav-sub__menu">
+                  {SERVICES.map((s) => (
+                    <a
+                      key={s.id}
+                      href={`/services/${s.id}`}
+                      onClick={(e) => {
+                        if (isPlainClick(e)) {
+                          e.preventDefault();
+                          e.currentTarget.blur();
+                          handleNav(`/services/${s.id}`);
+                        }
+                      }}
+                    >
+                      {s.title}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
             <StrokeNavPill href="/blog" label="Blog" active={path === '/blog'} onClick={() => handleNav('/blog')} />
