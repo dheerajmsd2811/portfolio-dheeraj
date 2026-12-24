@@ -103,25 +103,27 @@ export const HomePage: React.FC<{ ready: boolean }> = ({ ready }) => {
       // 1. Hero entrance + MARQUEE DRAW-IN ENTRY ANIMATION
       if (ready) {
         gsap.from('.hero-line-inner', {
-          y: 14,
-          duration: 0.55,
-          ease: 'power3.out',
-          stagger: 0.05,
+          yPercent: 112,
+          duration: 0.85,
+          ease: 'power4.out',
+          stagger: 0.09,
           clearProps: 'transform',
         });
         gsap.from('.hero-pill', {
-          scale: 0.88,
-          duration: 0.45,
-          ease: 'back.out(1.6)',
-          stagger: 0.07,
-          delay: 0.08,
+          scale: 0,
+          duration: 0.65,
+          ease: 'back.out(1.7)',
+          stagger: 0.1,
+          delay: 0.24,
           clearProps: 'transform',
         });
         gsap.from('.hero-video-loop', {
-          y: 24,
-          duration: 0.65,
+          y: 44,
+          opacity: 0,
+          duration: 0.9,
           ease: 'power3.out',
-          clearProps: 'transform',
+          delay: 0.15,
+          clearProps: 'transform,opacity',
         });
 
         // Curved marquee ribbon draws smoothly left-to-right on entry!
