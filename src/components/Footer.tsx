@@ -80,25 +80,6 @@ export const Footer: React.FC = () => {
             <h2 className="footer-heading">Okay, that’s enough website</h2>
             <CtaPillButton label="Let’s Talk" onClick={() => openContact('New project inquiry')} />
 
-            <div className="footer-links-block">
-              <a
-                href="/freelance-web-developer-bangalore"
-                className="footer-link"
-                onClick={linkClick('/freelance-web-developer-bangalore')}
-              >
-                Freelance web developer in Bangalore
-              </a>
-              <a
-                href="/freelance-web-developer-india"
-                className="footer-link"
-                onClick={linkClick('/freelance-web-developer-india')}
-              >
-                Freelance web developer in India
-              </a>
-              <a href={`https://wa.me/${PROFILE.phoneHref.replace(/\D/g, '')}`} className="footer-link" target="_blank" rel="noopener noreferrer">
-                WhatsApp me
-              </a>
-            </div>
             <div className="footer-links-block email">
               <div className="footer-link-header">Email me</div>
               <a href={`mailto:${PROFILE.email}`} className="footer-link">
@@ -178,7 +159,24 @@ export const Footer: React.FC = () => {
         </div>
 
         <div className="footer-btm">
-          <div className="footer-rights-text">© Copyright 2026 - {PROFILE.name}</div>
+          <div className="footer-meta-bar">
+            <div className="footer-rights-text">© Copyright 2026 - {PROFILE.name}</div>
+            <nav className="footer-seo-links" aria-label="Service areas">
+              <a
+                href="/freelance-web-developer-bangalore"
+                onClick={linkClick('/freelance-web-developer-bangalore')}
+              >
+                Freelance web developer in Bangalore
+              </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href="/freelance-web-developer-india"
+                onClick={linkClick('/freelance-web-developer-india')}
+              >
+                Freelance web developer in India
+              </a>
+            </nav>
+          </div>
           <div ref={logoWrapRef} className="footer-logo-wrap" aria-hidden="true">
             <BrandWordmark className="footer-svg-logo" color="#ECEAE5" />
           </div>
