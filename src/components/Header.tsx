@@ -152,7 +152,7 @@ export const Header: React.FC = () => {
           >
             <BrandWordmark
               className="navbar-logo"
-              color={overFooter ? 'var(--brand-white)' : 'var(--brand-primary)'}
+              color={overFooter && !menuOpen ? 'var(--brand-white)' : 'var(--brand-primary)'}
             />
           </a>
 

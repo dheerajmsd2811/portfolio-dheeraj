@@ -7,6 +7,7 @@ import { Preloader } from './components/Preloader';
 import { Header } from './components/Header';
 import { ContactOverlay } from './components/ContactOverlay';
 import { Footer } from './components/Footer';
+import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { HomePage } from './pages/HomePage';
 import { LOCATION_PAGES } from './data/services';
 import { DEFAULT_SITE_URL, getRouteMeta } from './data/seo';
@@ -174,6 +175,7 @@ const AppShell: React.FC = () => {
         </Suspense>
       </main>
       <Footer />
+      <WhatsAppFloat />
       <ContactOverlay />
     </div>
   );
